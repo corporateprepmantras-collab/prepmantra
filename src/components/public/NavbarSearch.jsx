@@ -29,22 +29,42 @@ export default function NavbarSearch({ hideOnLarge = false }) {
     setSearched(false);
   };
 
-  useEffect(() => {
-    if (!mounted) return;
+  // Load exams only once search is in use, not on every page view.
+  const active = mounted && (isOpen || (hideOnLarge && query.length > 0));
 
+  useEffect(() => {
+    if (!active) return;
+
+    const controller = new AbortController();
     setLoading(true);
 
     // if query is empty → fetch all products
-    const url = query.length > 0 ? `/api/products?q=${query}` : `/api/products`;
+    const url = query
+      ? `/api/products?q=${encodeURIComponent(query)}`
+      : `/api/products`;
 
-    fetch(url)
-      .then((res) => res.json())
-      .then((data) => {
-        setProducts(data.data || []);
-        setSearched(true);
-      })
-      .finally(() => setLoading(false));
-  }, [query, mounted]);
+    // Wait for a pause in typing before searching.
+    const timer = setTimeout(
+      () => {
+        fetch(url, { signal: controller.signal })
+          .then((res) => res.json())
+          .then((data) => {
+            setProducts(data.data || []);
+            setSearched(true);
+            setLoading(false);
+          })
+          .catch((err) => {
+            if (err.name !== "AbortError") setLoading(false);
+          });
+      },
+      query ? 300 : 0,
+    );
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, active]);
 
   if (!mounted) return null;
   // 🟠 Product Card
@@ -54,12 +74,15 @@ export default function NavbarSearch({ hideOnLarge = false }) {
     return (
       <Link
         href={`/itcertifications/${cat}/${slug}`}
+        prefetch={false}
         className="group bg-white rounded-xl shadow-md overflow-hidden flex flex-col hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-orange-300"
       >
         <div className="relative h-48 bg-gradient-to-br from-orange-50 to-blue-50 overflow-hidden">
           <img
             src={product.imageUrl || "/placeholder.png"}
             alt={product.title}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"
           />
           {product.dumpsMrpInr &&
