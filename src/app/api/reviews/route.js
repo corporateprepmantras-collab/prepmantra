@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/lib/auth/authOptions";
 import { connectMongoDB } from "../../../lib/mongo";
 import Review from "../../../models/Review";
 
@@ -51,6 +53,7 @@ export async function GET(req) {
 export async function POST(req) {
   try {
     await connectMongoDB();
+    const session = await getServerSession(authOptions);
     const body = await req.json();
 
     const payload = {
@@ -58,7 +61,8 @@ export async function POST(req) {
       customer: body.customer || body.name || body.fullName || "",
       rating: body.rating,
       comment: body.comment || body.message || "",
-      status: body.status,
+      // Only admins choose the status; customer reviews wait for approval.
+      status: session?.user?.role === "admin" ? body.status : undefined,
     };
 
     // Validation

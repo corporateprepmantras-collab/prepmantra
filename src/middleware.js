@@ -4,6 +4,7 @@
 
 import { getToken } from "next-auth/jwt";
 import { NextResponse } from "next/server";
+import { requiresAdmin } from "@/lib/apiAccess";
 
 // Redirects and maintenance mode are loaded together and remembered for a
 // minute, instead of two database lookups before every page.
@@ -56,10 +57,39 @@ function findRedirect(redirects, pathname) {
   return pathname.length > 1 ? redirects.get(pathname.slice(0, -1)) : undefined;
 }
 
+// Same cookie name as authOptions.js. Without it, getToken guesses the name from
+// NEXTAUTH_URL, and a wrong guess would lock admins out.
+const readToken = (request) =>
+  getToken({
+    req: request,
+    secret: process.env.NEXTAUTH_SECRET,
+    cookieName:
+      process.env.NODE_ENV === "production"
+        ? "__Secure-next-auth.session-token"
+        : "next-auth.session-token",
+  });
+
 export async function middleware(request, event) {
   const { pathname } = request.nextUrl;
 
   console.log("[MIDDLEWARE] Processing:", pathname);
+
+  // ========================================
+  // 0. ADMIN-ONLY API (before every other rule)
+  // ========================================
+  if (requiresAdmin(request.method, pathname)) {
+    const token = await readToken(request);
+
+    if (token?.role !== "admin") {
+      const message = token
+        ? "Only admins can do this."
+        : "Please sign in as an admin.";
+      return NextResponse.json(
+        { success: false, error: message, message },
+        { status: token ? 403 : 401, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+  }
 
   // ========================================
   // 1. SKIP STATIC FILES & SPECIAL PATHS FIRST
@@ -126,6 +156,23 @@ export async function middleware(request, event) {
   }
 
   // ========================================
+  // 3b. ADMIN PAGES
+  // ========================================
+  // Checked here because "/" in the public list below matches every page.
+  if (pathname === "/dashboard/admin" || pathname.startsWith("/dashboard/admin/")) {
+    const token = await readToken(request);
+
+    if (!token) {
+      const url = new URL("/auth/signin", request.url);
+      url.searchParams.set("callbackUrl", pathname);
+      return NextResponse.redirect(url);
+    }
+    if (token.role !== "admin") {
+      return NextResponse.redirect(new URL("/unauthorized", request.url));
+    }
+  }
+
+  // ========================================
   // 4. PUBLIC ROUTES (No Auth Required)
   // ========================================
   const publicRoutes = [
@@ -164,10 +211,7 @@ export async function middleware(request, event) {
   // ========================================
   // 5. AUTH CHECK FOR PROTECTED ROUTES
   // ========================================
-  const token = await getToken({
-    req: request,
-    secret: process.env.NEXTAUTH_SECRET,
-  });
+  const token = await readToken(request);
 
   console.log("[MIDDLEWARE] Token:", token ? "Present" : "Missing");
 
