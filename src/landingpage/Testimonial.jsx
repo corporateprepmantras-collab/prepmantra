@@ -177,12 +177,12 @@ export default function TestimonialSection() {
 
         .ts-section-layout {
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
           gap: 28px;
           align-items: center;
         }
         @media (max-width: 900px) {
-          .ts-section-layout { grid-template-columns: 1fr; }
+          .ts-section-layout { grid-template-columns: minmax(0, 1fr); }
           .ts-left-panel { min-height: auto; }
           .ts-stats-row { flex-wrap: wrap; gap: 20px; }
           .ts-stat { border-right: none; padding: 0; }

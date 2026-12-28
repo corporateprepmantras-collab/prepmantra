@@ -30,6 +30,7 @@ const loadCategoryData = unstable_cache(
 
     // Only the fields the exam table shows, only for this category.
     const products = await Product.find({
+      status: { $ne: "inactive" },
       category: new RegExp(`^\\s*${pattern}\\s*$`, "i"),
     })
       .select(

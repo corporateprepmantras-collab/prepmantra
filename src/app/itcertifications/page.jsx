@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ItCertFaqs from "@/components/public/ItCertFaqs";
-import ImageWithSkeleton from "@/components/ImageWithSkeleton";
+import CategoryLogo from "@/components/public/CategoryLogo";
 // ✅ Enable ISR for better performance
 export const dynamic = "force-dynamic";
 export const revalidate = 0; // Real-time updates - no caching
@@ -295,7 +295,7 @@ export default async function itcertificationsPage() {
   const priorityCount = Math.min(6, dumpsData.length);
 
   return (
-    <div className="min-h-screen w-full pt-16 sm:pt-20 md:pt-24 lg:pt-28 pb-10 sm:pb-12 md:pb-16 lg:pb-20 bg-white">
+    <div className="min-h-screen w-full pt-24 lg:pt-28 pb-10 sm:pb-12 md:pb-16 lg:pb-20 bg-white">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
         {/* Header */}
         <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-900 mb-1 sm:mb-2">
@@ -324,7 +324,7 @@ export default async function itcertificationsPage() {
         </div>
 
         {/* Categories Grid */}
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-5 lg:gap-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
           {dumpsData.length > 0 ? (
             dumpsData.map((item, index) => {
               const slug = createSlug(item.name);
@@ -340,32 +340,23 @@ export default async function itcertificationsPage() {
                 <Link
                   key={item._id || item.id}
                   href={`/itcertifications/${slug}`}
-                  className="group bg-white border-2 border-gray-200 rounded-xl sm:rounded-2xl shadow-md hover:shadow-2xl hover:border-blue-300 active:scale-95 md:hover:scale-105 transition-all duration-300 flex flex-col items-center text-center overflow-hidden w-[120px] sm:w-[135px] md:w-[150px] lg:w-[160px] xl:w-[170px] h-[70px] sm:h-[80px] md:h-[90px] lg:h-[100px] xl:h-[110px]"
+                  className="group flex min-h-[132px] flex-col items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white px-3 py-5 text-center shadow-sm transition-colors hover:border-[#0f3a45] hover:bg-[#0f3a45]/[0.03]"
                 >
-                  {/* Image Container */}
-                  <div className="h-8 sm:h-10 md:h-12 lg:h-14 xl:h-16 w-full relative bg-gradient-to-br from-gray-50 to-gray-100 group-hover:from-blue-50 group-hover:to-indigo-50 transition-colors duration-300 flex items-center justify-center">
-                    <img
-  src={item.image || "https://via.placeholder.com/150"}
-  alt={item.name || "Category"}
-  width={170}
-  height={170}
-  className="w-full h-auto object-contain p-0.5 sm:p-1 md:p-1.5 group-hover:scale-110 transition-transform duration-300 rounded-t-xl sm:rounded-t-2xl"
-  loading={isPriority ? "eager" : "lazy"}
-  decoding="async"
-/>
-                  </div>
-
-                  {/* Text Container */}
-                  <div className="px-1.5 sm:px-2 md:px-2.5 py-0.5 sm:py-1 md:py-1.5 w-full bg-white group-hover:bg-gradient-to-r group-hover:from-blue-50 group-hover:to-indigo-50 transition-colors duration-300 flex-1 flex items-center justify-center">
-                    <h3 className="text-[10px] sm:text-xs md:text-sm font-bold capitalize text-gray-800 group-hover:text-blue-700 truncate transition-colors duration-300">
-                      {item.name || "Unnamed Category"}
-                    </h3>
-                  </div>
+                  <span className="flex h-14 items-center justify-center">
+                    <CategoryLogo
+                      src={item.image}
+                      name={item.name}
+                      eager={isPriority}
+                    />
+                  </span>
+                  <h3 className="text-[15px] font-semibold leading-tight text-gray-900 group-hover:text-[#0f3a45]">
+                    {item.name || "Unnamed Category"}
+                  </h3>
                 </Link>
               );
             })
           ) : (
-            <div className="text-center py-16 sm:py-20 md:py-24 lg:py-32 w-full">
+            <div className="col-span-full text-center py-16 sm:py-20 md:py-24 lg:py-32 w-full">
               <div className="bg-white rounded-2xl shadow-lg border-2 border-gray-200 p-8 sm:p-10 md:p-12 max-w-md mx-auto">
                 <div className="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
                   <svg

@@ -4,14 +4,18 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
 
+const PAGE_SIZE = 24;
+
 export default function SearchPage() {
   const [query, setQuery] = useState("");
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
+  const [visible, setVisible] = useState(PAGE_SIZE);
 
   useEffect(() => {
     setLoading(true);
+    setVisible(PAGE_SIZE);
 
     // if no query → get all products
     const url = query.length > 0 ? `/api/products?q=${query}` : `/api/products`;
@@ -19,7 +23,9 @@ export default function SearchPage() {
     fetch(url)
       .then((res) => res.json())
       .then((data) => {
-        setProducts(data.data || []);
+        setProducts(
+          (data.data || []).filter((p) => p.status !== "inactive"),
+        );
         setSearched(true);
       })
       .finally(() => setLoading(false));
@@ -40,6 +46,7 @@ export default function SearchPage() {
         <img
           src={product.imageUrl || "/placeholder.png"}
           alt={product.title}
+          loading="lazy"
           className="h-40 w-full object-cover"
         />
         <div className="p-4 flex flex-col justify-between flex-1">
@@ -77,7 +84,7 @@ export default function SearchPage() {
   };
 
   return (
-    <div className="p-6 pt-20">
+    <div className="px-4 pb-10 pt-24 sm:px-6">
       {/* Search Input */}
       <div className="relative max-w-xl mx-auto mb-6">
         <input
@@ -109,9 +116,21 @@ export default function SearchPage() {
 
       {!loading && searched && products.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
-          {products.map((product) => (
+          {products.slice(0, visible).map((product) => (
             <ProductCard key={product._id} product={product} />
           ))}
+        </div>
+      )}
+
+      {!loading && products.length > visible && (
+        <div className="mt-6 text-center">
+          <button
+            type="button"
+            onClick={() => setVisible((v) => v + PAGE_SIZE)}
+            className="h-12 rounded-lg border border-gray-300 bg-white px-6 font-semibold text-gray-800 hover:bg-gray-50"
+          >
+            Show more ({products.length - visible} left)
+          </button>
         </div>
       )}
 

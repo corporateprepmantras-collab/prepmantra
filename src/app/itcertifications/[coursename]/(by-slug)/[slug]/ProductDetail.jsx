@@ -169,7 +169,7 @@ async function fetchAllProducts() {
       },
     });
     const data = await response.json();
-    return data.data || [];
+    return (data.data || []).filter((p) => p.status !== "inactive");
   } catch (error) {
     console.error("Error fetching products:", error);
     return [];
@@ -549,7 +549,7 @@ export default function ProductDetailsPage() {
     );
 
   return (
-    <div className="min-h-screen pt-12 sm:pt-14 lg:pt-16 bg-gray-50 text-gray-800">
+    <div className="min-h-screen pt-16 bg-gray-50 text-gray-800">
       <div className="container mx-auto px-2  pt-2 sm:pt-2 sm:px-3  pb-1">
         <Breadcrumbs />
       </div>
@@ -561,10 +561,10 @@ export default function ProductDetailsPage() {
             <div className="flex items-center gap-1.5">
               <FaExclamationTriangle className="text-red-500 text-sm sm:text-base flex-shrink-0" />
               <div>
-                <h3 className="font-semibold text-red-800 text-[10px] sm:text-xs">
+                <h3 className="font-semibold text-red-800 text-xs">
                   Product Currently Unavailable
                 </h3>
-                <p className="text-red-700 text-[9px] sm:text-[10px] mt-0.5 leading-tight">
+                <p className="text-red-700 text-xs mt-0.5 leading-tight">
                   The PDF file for this product is not available at the moment.
                   Please contact support or check back later.
                 </p>
@@ -607,7 +607,7 @@ export default function ProductDetailsPage() {
                 ].map((f, i) => (
                   <div key={i} className="flex items-start gap-1.5">
                     <FaCheckCircle className="text-green-600 text-sm flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-800 text-[11px] sm:text-xs font-medium leading-snug">
+                    <span className="text-gray-800 text-[13px] font-medium leading-snug">
                       {f}
                     </span>
                   </div>
@@ -619,7 +619,7 @@ export default function ProductDetailsPage() {
 
         {/* Right Column */}
         <div className="w-full lg:w-[65%] space-y-1 sm:space-y-1.5">
-          <h1 className="text-sm sm:text-base lg:text-lg font-bold break-words leading-tight">
+          <h1 className="text-xl sm:text-lg font-bold break-words leading-tight">
             {product.title}
           </h1>
 
@@ -638,10 +638,10 @@ export default function ProductDetailsPage() {
                 <tbody className="divide-y divide-gray-200">
                   {(product.examCode || product.sapExamCode) && (
                     <tr className="hover:bg-gray-50 transition-colors">
-                      <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
+                      <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
                         Exam Code
                       </td>
-                      <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs text-gray-900">
+                      <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] text-gray-900">
                         {product.examCode || product.sapExamCode}
                       </td>
                     </tr>
@@ -649,10 +649,10 @@ export default function ProductDetailsPage() {
 
                   {product.examName && (
                     <tr className="hover:bg-gray-50 transition-colors">
-                      <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
+                      <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
                         Exam Name
                       </td>
-                      <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs text-gray-900 break-words">
+                      <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] text-gray-900 break-words">
                         {product.examName}
                       </td>
                     </tr>
@@ -660,10 +660,10 @@ export default function ProductDetailsPage() {
 
                   {Number(product.totalQuestions) > 0 && (
                     <tr className="hover:bg-gray-50 transition-colors">
-                      <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
+                      <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
                         Total Questions
                       </td>
-                      <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs text-gray-900">
+                      <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] text-gray-900">
                         {product.totalQuestions}
                       </td>
                     </tr>
@@ -671,10 +671,10 @@ export default function ProductDetailsPage() {
 
                   {product.passingScore && (
                     <tr className="hover:bg-gray-50 transition-colors">
-                      <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
+                      <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
                         Passing Score
                       </td>
-                      <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs text-gray-900">
+                      <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] text-gray-900">
                         {product.passingScore}
                       </td>
                     </tr>
@@ -682,20 +682,20 @@ export default function ProductDetailsPage() {
 
                   {product.duration && (
                     <tr className="hover:bg-gray-50 transition-colors">
-                      <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
+                      <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
                         Duration
                       </td>
-                      <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs text-gray-900">
+                      <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] text-gray-900">
                         {product.duration}
                       </td>
                     </tr>
                   )}
 
                   <tr className="hover:bg-gray-50 transition-colors">
-                    <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
+                    <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
                       Last Updated
                     </td>
-                    <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs text-gray-900">
+                    <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] text-gray-900">
                       {new Date(Date.now()).toLocaleDateString("en-US", {
                         year: "numeric",
                         month: "2-digit",
@@ -706,7 +706,7 @@ export default function ProductDetailsPage() {
 
                   {!!avgRating && avgRating > 0 && (
                     <tr className="hover:bg-gray-50 transition-colors">
-                      <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5 text-[10px] sm:text-[11px] md:text-xs font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
+                      <td className="px-3 md:px-4 py-2 sm:py-1.5 text-[13px] font-semibold text-gray-700 bg-gray-50 w-[35%] sm:w-[30%]">
                         Rating
                       </td>
                       <td className="px-2 sm:px-3 md:px-4 py-1 sm:py-1.5">
@@ -714,14 +714,14 @@ export default function ProductDetailsPage() {
                           {[1, 2, 3, 4, 5].map((v) => (
                             <FaStar
                               key={v}
-                              className={`text-[10px] sm:text-xs ${
+                              className={`text-xs ${
                                 v <= Math.round(avgRating)
                                   ? "text-yellow-400"
                                   : "text-gray-300"
                               }`}
                             />
                           ))}
-                          <span className="text-[9px] sm:text-[10px] text-gray-600 font-medium ml-1">
+                          <span className="text-xs text-gray-600 font-medium ml-1">
                             ({avgRating.toFixed(1)}/5)
                           </span>
                         </div>
@@ -744,7 +744,7 @@ export default function ProductDetailsPage() {
                   Contact us directly on WhatsApp to get the best corporate pricing and instant access.
                 </p>
                 <a
-                  href={`https://wa.me/9871952577?text=Hi%2C%20I'm%20interested%20in%20${encodeURIComponent(product.title || product.sapExamCode)}`}
+                  href={`https://wa.me/919871952577?text=Hi%2C%20I'm%20interested%20in%20${encodeURIComponent(product.title || product.sapExamCode)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 w-full max-w-md mx-auto px-4 py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm sm:text-base rounded-lg shadow-md transition-all transform hover:-translate-y-0.5"
@@ -787,7 +787,7 @@ export default function ProductDetailsPage() {
                         onClick={() =>
                           router.push(`/exam/sample-instruction/${slug}`)
                         }
-                        className="flex-1 min-w-[180px] lg:min-w-[200px] flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 rounded bg-slate-700 hover:bg-slate-800 text-white font-medium text-[10px] sm:text-xs uppercase transition-colors whitespace-nowrap text-center"
+                        className="flex-1 min-w-[180px] lg:min-w-[200px] flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 rounded bg-slate-700 hover:bg-slate-800 text-white font-medium text-xs uppercase transition-colors whitespace-nowrap text-center"
                         style={{ maxWidth: "100%" }}
                       >
                         <FaEye size={14} className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
@@ -795,7 +795,7 @@ export default function ProductDetailsPage() {
                       </button>
                       <button
                         onClick={() => handleAddToCart("online")}
-                        className="flex-1 min-w-[180px] lg:min-w-[200px] flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 bg-[#FA8B31] hover:bg-[#e87b21] text-gray-900 font-bold text-[10px] sm:text-xs uppercase rounded transition-colors whitespace-nowrap text-center"
+                        className="flex-1 min-w-[180px] lg:min-w-[200px] flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 bg-[#FA8B31] hover:bg-[#e87b21] text-gray-900 font-bold text-xs uppercase rounded transition-colors whitespace-nowrap text-center"
                         style={{ maxWidth: "100%" }}
                       >
                         <FaShoppingCart size={14} className="sm:w-4 sm:h-4" />
@@ -820,7 +820,7 @@ export default function ProductDetailsPage() {
                         PDF Downloadable Format
                       </h3>
                       {!productAvailable && (
-                        <span className="text-[9px] sm:text-[10px] text-red-600">
+                        <span className="text-xs text-red-600">
                           (Currently Unavailable)
                         </span>
                       )}
@@ -852,7 +852,7 @@ export default function ProductDetailsPage() {
                               )
                             : toast.error("Sample PDF not available")
                         }
-                        className="flex-1 min-w-[180px] lg:min-w-[200px] flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 rounded bg-slate-700 hover:bg-slate-800 text-white font-medium text-[10px] sm:text-xs uppercase transition-colors whitespace-nowrap text-center"
+                        className="flex-1 min-w-[180px] lg:min-w-[200px] flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 rounded bg-slate-700 hover:bg-slate-800 text-white font-medium text-xs uppercase transition-colors whitespace-nowrap text-center"
                         disabled={!productAvailable}
                         style={{ maxWidth: "100%" }}
                       >
@@ -864,7 +864,7 @@ export default function ProductDetailsPage() {
                       </button>
                       <button
                         onClick={() => handleAddToCart("regular")}
-                        className={`flex-1 min-w-[180px] lg:min-w-[200px] flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 bg-[#FA8B31] text-gray-900 font-bold text-[10px] sm:text-xs uppercase rounded transition-colors whitespace-nowrap text-center ${
+                        className={`flex-1 min-w-[180px] lg:min-w-[200px] flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 bg-[#FA8B31] text-gray-900 font-bold text-xs uppercase rounded transition-colors whitespace-nowrap text-center ${
                           !productAvailable
                             ? "hover:bg-[#FA8B31] opacity-70 cursor-not-allowed"
                             : "hover:bg-[#e87b21]"
@@ -896,7 +896,7 @@ export default function ProductDetailsPage() {
           PDF Downloadable Format
         </h3>
         {/* {!productAvailable && (
-          <span className="text-[9px] sm:text-[10px] text-red-600">
+          <span className="text-xs text-red-600">
             (Currently Unavailable)
           </span>
         )} */}
@@ -923,7 +923,7 @@ export default function ProductDetailsPage() {
               ? handleDownload(product.samplePdfUrl, "sample.pdf")
               : toast.error("Sample PDF not available")
           }
-          className="flex-1 min-w-[180px] lg:min-w-[200px] flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 rounded bg-slate-700 hover:bg-slate-800 text-white font-medium text-[10px] sm:text-xs uppercase transition-colors whitespace-nowrap text-center"
+          className="flex-1 min-w-[180px] lg:min-w-[200px] flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 rounded bg-slate-700 hover:bg-slate-800 text-white font-medium text-xs uppercase transition-colors whitespace-nowrap text-center"
           // Keep Sample Download disabled if you don't want them downloading a missing file
           disabled={!productAvailable} 
           style={{ maxWidth: "100%" }}
@@ -934,7 +934,7 @@ export default function ProductDetailsPage() {
 
         <button
           onClick={() => handleAddToCart("regular")}
-          className="flex-1 min-w-[180px] lg:min-w-[200px] flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 bg-[#FA8B31] hover:bg-[#e87b21] text-gray-900 font-bold text-[10px] sm:text-xs uppercase rounded transition-colors whitespace-nowrap text-center"
+          className="flex-1 min-w-[180px] lg:min-w-[200px] flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 lg:px-5 py-1.5 sm:py-2 bg-[#FA8B31] hover:bg-[#e87b21] text-gray-900 font-bold text-xs uppercase rounded transition-colors whitespace-nowrap text-center"
           // Removed disabled={!productAvailable}
           // Removed conditional opacity and cursor-not-allowed
           style={{ maxWidth: "100%" }}
@@ -966,7 +966,7 @@ export default function ProductDetailsPage() {
                       <h3 className="text-xs sm:text-sm lg:text-[15px] font-bold text-gray-900">
                         Special Combo Package
                       </h3>
-                      <span className="bg-orange-500 text-white text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wide">
+                      <span className="bg-orange-500 text-white text-xs px-1.5 py-0.5 rounded font-bold uppercase tracking-wide">
                         BEST VALUE
                       </span>
                     </div>
@@ -995,7 +995,7 @@ export default function ProductDetailsPage() {
                           comboPrices.mrpInr,
                           comboPrices.priceInr,
                         ) > 0 && (
-                        <div className="inline-flex items-center text-[10px] sm:text-xs font-semibold text-green-600 bg-green-50 px-2.5 py-1 rounded-full border border-green-100 w-fit">
+                        <div className="inline-flex items-center text-xs font-semibold text-green-600 bg-green-50 px-2.5 py-1 rounded-full border border-green-100 w-fit">
                           Save{" "}
                           {calculateDiscount(
                             comboPrices.mrpInr,
@@ -1023,7 +1023,7 @@ export default function ProductDetailsPage() {
                     </div>
                   </div>
                   {/* Combo Description */}
-                  <p className="text-[10px] sm:text-xs text-gray-600 mt-2 ml-1">
+                  <p className="text-xs text-gray-600 mt-2 ml-1">
                     Get both PDF + Online practice exam engine in one complete package.
                   </p>
                 </div>
@@ -1034,7 +1034,7 @@ export default function ProductDetailsPage() {
 
           {/* Description */}
           <div className="bg-white rounded-lg shadow-lg p-1 sm:p-1.5">
-            <h2 className="text-[11px] sm:text-sm font-bold mb-0.5 sm:mb-1 text-gray-900">
+            <h2 className="text-base sm:text-sm font-bold mb-0.5 sm:mb-1 text-gray-900">
               Description
             </h2>
 
@@ -1044,11 +1044,11 @@ export default function ProductDetailsPage() {
                   key={product.Description}
                   className="
         prose prose-xs max-w-none
-        prose-p:text-gray-700 prose-p:text-[10px] prose-p:leading-tight
-        prose-li:text-gray-700 prose-li:text-[10px] prose-li:leading-tight
+        prose-p:text-gray-700 prose-p:text-xs prose-p:leading-tight
+        prose-li:text-gray-700 prose-li:text-xs prose-li:leading-tight
         prose-strong:text-gray-900
         prose-a:text-blue-600
-        prose-headings:text-gray-900 prose-headings:text-[11px]
+        prose-headings:text-gray-900 prose-headings:text-[13px]
 
         break-words
         whitespace-normal
@@ -1084,7 +1084,7 @@ export default function ProductDetailsPage() {
       {/* Long Description - Full Width */}
       <div className="container mx-auto px-2 sm:px-3 mt-4 sm:mt-5 lg:mt-6">
         <div className="bg-white rounded-lg shadow-lg p-2 sm:p-3 overflow-hidden">
-          <h2 className="text-sm sm:text-base font-bold mb-1.5 sm:mb-2 text-gray-900">
+          <h2 className="text-lg sm:text-base font-bold mb-1.5 sm:mb-2 text-gray-900">
             Detailed Overview
           </h2>
           <div
@@ -1199,11 +1199,11 @@ function ReviewsSection({
       <div className="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 rounded-lg sm:rounded-xl p-3 sm:p-4 md:p-5 shadow-lg border border-blue-100">
         <div className="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
           <div className="text-center md:text-left">
-            <h2 className="text-sm sm:text-base md:text-lg font-bold text-gray-900 flex items-center gap-1.5 sm:gap-2 justify-center md:justify-start mb-1">
+            <h2 className="text-lg sm:text-base md:text-lg font-bold text-gray-900 flex items-center gap-1.5 sm:gap-2 justify-center md:justify-start mb-1">
               <FaQuoteLeft className="text-blue-600 text-xs sm:text-sm md:text-base" />
               Customer Reviews
             </h2>
-            <p className="text-gray-600 text-[10px] sm:text-xs">
+            <p className="text-gray-600 text-xs">
               Real feedback from verified customers
             </p>
           </div>
@@ -1229,7 +1229,7 @@ function ReviewsSection({
                     />
                   ))}
                 </div>
-                <p className="text-[9px] sm:text-[10px] text-gray-500">
+                <p className="text-xs text-gray-500">
                   Based on {publishedReviews.length} review
                   {publishedReviews.length !== 1 ? "s" : ""}
                 </p>
@@ -1245,9 +1245,9 @@ function ReviewsSection({
 
                   return (
                     <div key={rating} className="flex items-center gap-1">
-                      <span className="text-[9px] sm:text-[10px] font-medium text-gray-700 w-5 sm:w-6">
+                      <span className="text-xs font-medium text-gray-700 w-5 sm:w-6">
                         {rating}{" "}
-                        <FaStar className="inline text-yellow-400 text-[9px] sm:text-[10px]" />
+                        <FaStar className="inline text-yellow-400 text-xs" />
                       </span>
                       <div className="flex-1 h-1 sm:h-1.5 bg-gray-200 rounded-full overflow-hidden">
                         <div
@@ -1255,7 +1255,7 @@ function ReviewsSection({
                           style={{ width: `${percentage}%` }}
                         />
                       </div>
-                      <span className="text-[9px] sm:text-[10px] text-gray-600 w-6 sm:w-8 text-right">
+                      <span className="text-xs text-gray-600 w-6 sm:w-8 text-right">
                         {count}
                       </span>
                     </div>
@@ -1312,11 +1312,11 @@ function ReviewsSection({
                   {/* Header */}
                   <div className="flex items-start justify-between mb-1.5 sm:mb-2 gap-1.5">
                     <div className="flex items-center gap-1.5">
-                      <div className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-full w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center font-bold text-[10px] sm:text-xs shadow-md flex-shrink-0">
+                      <div className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-full w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center font-bold text-xs shadow-md flex-shrink-0">
                         {(r.customer || r.name || "A")[0].toUpperCase()}
                       </div>
                       <div>
-                        <p className="font-bold text-gray-900 text-[11px] sm:text-xs">
+                        <p className="font-bold text-gray-900 text-[13px]">
                           {r.customer || r.name || "Anonymous"}
                         </p>
                         <div className="flex items-center gap-0.5 mt-0.5">
@@ -1324,7 +1324,7 @@ function ReviewsSection({
                             {[...Array(5)].map((_, idx) => (
                               <FaStar
                                 key={idx}
-                                className={`text-[10px] ${
+                                className={`text-xs ${
                                   idx < r.rating
                                     ? "text-yellow-400"
                                     : "text-gray-300"
@@ -1332,14 +1332,14 @@ function ReviewsSection({
                               />
                             ))}
                           </div>
-                          <span className="text-[9px] text-gray-500">
+                          <span className="text-xs text-gray-500">
                             {r.rating}/5
                           </span>
                         </div>
                       </div>
                     </div>
                     <div className="text-right flex-shrink-0">
-                      <span className="text-[9px] text-gray-500 bg-gray-100 px-1 py-0.5 rounded-full whitespace-nowrap">
+                      <span className="text-xs text-gray-500 bg-gray-100 px-1 py-0.5 rounded-full whitespace-nowrap">
                         {formatReviewDate(r.createdAt || r.date)}
                       </span>
                     </div>
@@ -1348,7 +1348,7 @@ function ReviewsSection({
                   {/* Review Text */}
                   <div className="relative">
                     <FaQuoteLeft className="absolute -left-1 -top-1 text-blue-200 text-xs sm:text-sm opacity-50" />
-                    <p className="text-gray-700 text-[11px] sm:text-xs leading-relaxed pl-3 sm:pl-4 break-words">
+                    <p className="text-gray-700 text-[13px] leading-relaxed pl-3 sm:pl-4 break-words">
                       {r.comment}
                     </p>
                   </div>
@@ -1356,8 +1356,8 @@ function ReviewsSection({
                   {/* Verified Badge (if applicable) */}
                   {r.verified && (
                     <div className="mt-2 flex items-center gap-0.5 text-green-600">
-                      <FaCheckCircle className="text-[10px]" />
-                      <span className="text-[9px] font-medium">
+                      <FaCheckCircle className="text-xs" />
+                      <span className="text-xs font-medium">
                         Verified Purchase
                       </span>
                     </div>
@@ -1374,31 +1374,31 @@ function ReviewsSection({
             <h3 className="text-xs sm:text-sm md:text-base font-bold text-gray-800 mb-1">
               Write Your Review
             </h3>
-            <p className="text-[10px] sm:text-xs text-gray-600 mb-3 sm:mb-4">
+            <p className="text-xs text-gray-600 mb-3 sm:mb-4">
               Share your experience to help others make informed decisions
             </p>
 
             <form onSubmit={handleAddReview} className="space-y-2 sm:space-y-3">
               <div>
-                <label className="block text-[10px] sm:text-xs font-semibold text-gray-700 mb-1">
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
                   Your Name *
                 </label>
                 <div className="relative">
-                  <FaUser className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 text-[10px] sm:text-xs" />
+                  <FaUser className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 text-xs" />
                   <input
                     value={reviewForm.name}
                     onChange={(e) =>
                       setReviewForm({ ...reviewForm, name: e.target.value })
                     }
                     placeholder="Enter your full name"
-                    className="w-full border-2 border-gray-200 pl-7 sm:pl-8 pr-2 sm:pr-3 py-1.5 sm:py-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-[11px] sm:text-xs bg-white"
+                    className="w-full border-2 border-gray-200 pl-7 sm:pl-8 pr-2 sm:pr-3 py-1.5 sm:py-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-[13px] bg-white"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] sm:text-xs font-semibold text-gray-700 mb-1.5 sm:mb-2">
+                <label className="block text-xs font-semibold text-gray-700 mb-1.5 sm:mb-2">
                   Your Rating *
                 </label>
                 <div className="bg-white rounded-lg p-2 sm:p-3 border-2 border-gray-200">
@@ -1424,7 +1424,7 @@ function ReviewsSection({
                       </button>
                     ))}
                   </div>
-                  <p className="text-center text-[10px] sm:text-xs font-medium text-gray-700">
+                  <p className="text-center text-xs font-medium text-gray-700">
                     {reviewForm.rating === 0 && "Click to rate"}
                     {reviewForm.rating === 1 && "⭐ Poor"}
                     {reviewForm.rating === 2 && "⭐⭐ Fair"}
@@ -1436,7 +1436,7 @@ function ReviewsSection({
               </div>
 
               <div>
-                <label className="block text-[10px] sm:text-xs font-semibold text-gray-700 mb-1">
+                <label className="block text-xs font-semibold text-gray-700 mb-1">
                   Your Review *
                 </label>
                 <textarea
@@ -1446,24 +1446,24 @@ function ReviewsSection({
                   }
                   placeholder="Tell us about your experience with this product. What did you like? What could be improved?"
                   rows="4"
-                  className="w-full border-2 border-gray-200 p-2 sm:p-3 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none text-[11px] sm:text-xs bg-white"
+                  className="w-full border-2 border-gray-200 p-2 sm:p-3 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none text-[13px] bg-white"
                   required
                 />
-                <p className="text-[9px] sm:text-[10px] text-gray-500 mt-0.5">
+                <p className="text-xs text-gray-500 mt-0.5">
                   Minimum 10 characters
                 </p>
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg font-bold transition-all shadow-lg hover:shadow-xl text-[11px] sm:text-xs transform hover:scale-[1.02] active:scale-[0.98]"
+                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg font-bold transition-all shadow-lg hover:shadow-xl text-[13px] transform hover:scale-[1.02] active:scale-[0.98]"
               >
                 Submit Review ✨
               </button>
 
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-1.5 sm:p-2 flex items-start gap-1">
-                <FaCheckCircle className="text-blue-600 mt-0.5 flex-shrink-0 text-[10px] sm:text-xs" />
-                <p className="text-[9px] sm:text-[10px] text-blue-800">
+                <FaCheckCircle className="text-blue-600 mt-0.5 flex-shrink-0 text-xs" />
+                <p className="text-xs text-blue-800">
                   Your review will be published after admin approval to ensure
                   quality and authenticity
                 </p>
@@ -1512,7 +1512,7 @@ function FAQSection({ faqs, activeIndex, toggleAccordion }) {
 
   return (
     <div className="py-4 sm:py-6">
-      <h2 className="text-sm sm:text-base font-bold mb-3 sm:mb-4 text-center flex items-center justify-center gap-1.5">
+      <h2 className="text-lg sm:text-base font-bold mb-3 sm:mb-4 text-center flex items-center justify-center gap-1.5">
         <FaUser className="text-blue-600 text-xs sm:text-sm" /> Frequently Asked
         Questions (FAQs)
       </h2>
@@ -1528,17 +1528,17 @@ function FAQSection({ faqs, activeIndex, toggleAccordion }) {
                 onClick={() => toggleAccordion(idx)}
                 className="w-full flex justify-between items-center px-2 sm:px-3 md:px-4 py-2 sm:py-2.5 text-left group hover:bg-gray-50 gap-1.5"
               >
-                <span className="font-medium text-gray-800 text-[11px] sm:text-xs text-left">
+                <span className="font-medium text-gray-800 text-[13px] text-left">
                   {faq?.question || "Frequently asked question"}
                 </span>
                 <FaChevronRight
-                  className={`text-gray-600 transform transition-transform text-[10px] flex-shrink-0 ${
+                  className={`text-gray-600 transform transition-transform text-xs flex-shrink-0 ${
                     isOpen ? "rotate-90" : ""
                   }`}
                 />
               </button>
               {isOpen && (
-                <div className="px-2 sm:px-3 md:px-4 py-1.5 sm:py-2 text-gray-600 text-[10px] sm:text-xs">
+                <div className="px-2 sm:px-3 md:px-4 py-1.5 sm:py-2 text-gray-600 text-xs">
                   <p>{faq?.answer || "Answer not available."}</p>
                 </div>
               )}

@@ -79,8 +79,8 @@ export default function AboutUs() {
   return (
     <>
       {/* ================= ABOUT SECTION ================= */}
-      <section className="min-h-[70vh] flex items-center justify-center px-4">
-        <div className="flex flex-col lg:flex-row items-center gap-6 px-6 py-10 max-w-6xl w-full">
+      <section className="min-h-[70vh] flex items-center justify-center px-4 pt-16">
+        <div className="flex flex-col lg:flex-row items-center gap-6 px-0 sm:px-6 py-8 sm:py-10 max-w-6xl w-full">
           <div className="lg:w-1/2 w-full">
             <div className="rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-800 p-10 sm:p-14 text-center text-white shadow-xl">
               <p className="text-sm uppercase tracking-widest text-blue-100 mb-2">

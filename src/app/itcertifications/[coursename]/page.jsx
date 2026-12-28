@@ -1,8 +1,12 @@
 import Link from "next/link";
-import Image from "next/image";
+import { Search } from "lucide-react";
 import Breadcrumbs from "@/components/public/Breadcrumbs";
 import ProductsList from "./ProductsList";
 import { getCategoryData } from "@/lib/categoryData";
+
+// Text pasted into the editor is full of non-breaking spaces, which made
+// lines break in the middle of words.
+const plainSpaces = (html) => html.replace(/&nbsp;|\u00a0/g, " ");
 
 /* ===========================
    ✅ Dynamic SEO Metadata
@@ -124,7 +128,7 @@ export default async function CategoryPage({ params, searchParams }) {
   });
 
   return (
-    <div className="min-h-screen pt-14 sm:pt-16 md:pt-20 pb-5 sm:pb-6 md:pb-8 bg-gray-50">
+    <div className="min-h-screen pt-[72px] md:pt-20 pb-5 sm:pb-6 md:pb-8 bg-gray-50">
       {/* Breadcrumbs - Compact */}
       <div className="max-w-6xl mx-auto px-3.5 sm:px-4 md:px-6 lg:px-8 mb-2.5 sm:mb-3 md:mb-4">
         <Breadcrumbs />
@@ -139,8 +143,8 @@ export default async function CategoryPage({ params, searchParams }) {
             </h1>
             {category.description && (
               <div
-  className="prose prose-sm sm:prose-base max-w-full text-gray-700 [&>*]:mb-1.5 [&>*]:sm:mb-2 [&>*:last-child]:mb-0 [&>p]:text-[13px] [&>p]:sm:text-sm [&>p]:md:text-base [&>p]:leading-relaxed [&>*]:max-w-full [&>*]:overflow-hidden [&>*]:break-words"
-  dangerouslySetInnerHTML={{ __html: category.description }}
+  className="prose prose-sm sm:prose-base max-w-full text-gray-700 [&>*]:mb-1.5 [&>*]:sm:mb-2 [&>*:last-child]:mb-0 [&>p]:text-[15px] [&>p]:md:text-base [&>p]:leading-relaxed [&>*]:max-w-full [&>*]:overflow-hidden [&>*]:break-words"
+  dangerouslySetInnerHTML={{ __html: plainSpaces(category.description) }}
 />
             )}
           </div>
@@ -159,31 +163,32 @@ export default async function CategoryPage({ params, searchParams }) {
           </div>
         )}
 
-        {/* ✅ Search + Results - Compact & Responsive */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 sm:gap-3 md:gap-4 mb-3.5 sm:mb-4 md:mb-5">
-          <p className="text-[11px] sm:text-xs md:text-sm text-gray-600 order-2 sm:order-1 font-medium">
-            Showing {sortedProducts.length} result
-            {sortedProducts.length !== 1 ? "s" : ""}
+        {/* Result count and search */}
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:mb-5">
+          <p className="text-sm font-medium text-gray-600">
+            {sortedProducts.length} exam{sortedProducts.length !== 1 ? "s" : ""}
             {searchTerm && ` for "${searchTerm}"`}
           </p>
 
           <form
             method="get"
-            className="flex items-center border border-gray-300 rounded-lg shadow-sm w-full sm:w-auto sm:min-w-[260px] md:min-w-[300px] lg:min-w-[340px] bg-white overflow-hidden order-1 sm:order-2"
+            role="search"
+            className="flex h-12 w-full items-center overflow-hidden rounded-lg border border-gray-300 bg-white focus-within:border-[#0f3a45] focus-within:ring-2 focus-within:ring-[#0f3a45]/20 sm:w-[340px]"
           >
             <input
-              type="text"
+              type="search"
               name="q"
               defaultValue={searchTerm}
-              placeholder="Search Exam Code or Name"
-              className="w-full px-3 sm:px-3.5 md:px-4 py-2 sm:py-2.5 text-[13px] sm:text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-gray-400"
+              aria-label="Search exam code or name"
+              placeholder="Search exam code or name"
+              className="h-full min-w-0 flex-1 bg-transparent px-4 text-base focus:outline-none placeholder:text-gray-500 md:text-sm"
             />
             <button
               type="submit"
-              className="px-3 sm:px-3.5 md:px-4 py-2 sm:py-2.5 text-gray-600 hover:text-gray-900 hover:bg-gray-50 text-base sm:text-lg transition-colors flex-shrink-0"
+              className="flex h-full w-12 shrink-0 items-center justify-center text-[#0f3a45] hover:bg-gray-50"
               aria-label="Search"
             >
-              🔍
+              <Search className="h-5 w-5" aria-hidden="true" />
             </button>
           </form>
         </div>
@@ -197,9 +202,9 @@ export default async function CategoryPage({ params, searchParams }) {
             {category && category.descriptionBelow && (
               <div className="my-4 sm:my-5 md:my-6 shadow-md rounded-xl border border-gray-200 p-3 sm:p-4 md:p-5 bg-white">
                 <div
-                  className="prose prose-sm sm:prose-base max-w-full text-gray-700 [&>*]:mb-1.5 [&>*]:sm:mb-2 [&>*:last-child]:mb-0 [&>p]:text-[13px] [&>p]:sm:text-sm [&>p]:md:text-base [&>p]:leading-relaxed [&>*]:max-w-full [&>*]:overflow-hidden [&>*]:break-words"
+                  className="prose prose-sm sm:prose-base max-w-full text-gray-700 [&>*]:mb-1.5 [&>*]:sm:mb-2 [&>*:last-child]:mb-0 [&>p]:text-[15px] [&>p]:md:text-base [&>p]:leading-relaxed [&>*]:max-w-full [&>*]:overflow-hidden [&>*]:break-words"
                   dangerouslySetInnerHTML={{
-                    __html: category.descriptionBelow,
+                    __html: plainSpaces(category.descriptionBelow),
                   }}
                 />
               </div>

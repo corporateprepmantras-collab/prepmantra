@@ -49,7 +49,9 @@ export default function NavbarSearch({ hideOnLarge = false }) {
         fetch(url, { signal: controller.signal })
           .then((res) => res.json())
           .then((data) => {
-            setProducts(data.data || []);
+            setProducts(
+              (data.data || []).filter((p) => p.status !== "inactive"),
+            );
             setSearched(true);
             setLoading(false);
           })
