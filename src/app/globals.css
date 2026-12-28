@@ -96,3 +96,31 @@
   color: inherit !important;
 }
 
+
+
+/* ================================
+   PHONES
+================================ */
+@media (max-width: 767px) {
+  /* iPhones zoom the whole page when a field's text is under 16px */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Text and pictures written in the admin editor must stay on screen */
+  .prose {
+    overflow-wrap: break-word;
+  }
+  .prose img,
+  .prose iframe,
+  .prose video {
+    max-width: 100%;
+    height: auto;
+  }
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}

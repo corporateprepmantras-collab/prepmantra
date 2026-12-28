@@ -11,7 +11,10 @@ export default function WhatsAppButton() {
     // Show button after 1.5s
     const timer = setTimeout(() => setIsVisible(true), 1500);
     // Show "Chat with us" popup after 3s
-    const popupTimer = setTimeout(() => setShowPopup(true), 3000);
+    // (not on phones, where it covers the page)
+    const popupTimer = setTimeout(() => {
+      if (window.innerWidth >= 768) setShowPopup(true);
+    }, 3000);
     
     return () => {
       clearTimeout(timer);
@@ -24,14 +27,14 @@ export default function WhatsAppButton() {
 
   return (
     <div 
-      className={`fixed bottom-6 right-6 z-[9999] flex flex-col items-end gap-3 transition-all duration-500 transform ${
+      className={`fixed bottom-4 right-4 md:bottom-6 md:right-6 z-[9999] pointer-events-none flex flex-col items-end gap-3 transition-all duration-500 transform ${
         isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0 pointer-events-none"
       }`}
     >
       {/* Chatbot Style Popup */}
       <div 
         className={`bg-white rounded-2xl shadow-2xl p-4 border border-gray-100 max-w-[240px] transition-all duration-300 transform origin-bottom-right ${
-          showPopup ? "scale-100 opacity-100" : "scale-90 opacity-0 pointer-events-none"
+          showPopup ? "scale-100 opacity-100 pointer-events-auto" : "scale-90 opacity-0 pointer-events-none"
         }`}
       >
         <button 
@@ -60,9 +63,10 @@ export default function WhatsAppButton() {
       {/* Main Floating Button */}
       <a
         href={whatsappUrl}
+        aria-label="Chat with us on WhatsApp"
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex items-center justify-center w-14 h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 shadow-blue-500/30"
+        className="group relative flex items-center justify-center pointer-events-auto w-12 h-12 md:w-14 md:h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 shadow-blue-500/30"
       >
         {/* Pulse effect */}
         <span className="absolute inset-0 rounded-full bg-blue-600 opacity-30 animate-ping group-hover:hidden" />

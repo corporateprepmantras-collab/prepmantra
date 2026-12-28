@@ -128,6 +128,7 @@ export async function GET(req) {
     if (searchQuery) {
       const searchRegex = new RegExp(searchQuery, "i");
       const products = await Product.find({
+        status: { $ne: "inactive" },
         $or: [
           { title: { $regex: searchRegex } },
           { sapExamCode: { $regex: searchRegex } },
@@ -146,7 +147,7 @@ export async function GET(req) {
     // GET POPULAR PRODUCTS
 const popular = searchParams.get("popular");
 if (popular === "true") {
-  const products = await Product.find({ isPopular: true })
+  const products = await Product.find({ isPopular: true, status: { $ne: "inactive" } })
     .sort({ createdAt: -1 })
     .select({
       _id: 1,
@@ -186,6 +187,7 @@ if (popular === "true") {
       const filter = categoryFilter
         ? { category: { $regex: new RegExp(`^${categoryFilter}$`, "i") } }
         : {};
+      filter.status = { $ne: "inactive" };
 
       const products = await Product.find(filter)
         .sort(sortObj)

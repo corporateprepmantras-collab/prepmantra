@@ -171,8 +171,9 @@ export default function Navbar() {
       const response = await fetch("/api/products");
       if (response.ok) {
         const data = await response.json();
-        setAllProducts(data.data || []);
-        setFilteredProducts(data.data || []);
+        const visible = (data.data || []).filter((p) => p.status !== "inactive");
+        setAllProducts(visible);
+        setFilteredProducts(visible);
       }
     } catch (error) {
       console.error("Error fetching products:", error);
