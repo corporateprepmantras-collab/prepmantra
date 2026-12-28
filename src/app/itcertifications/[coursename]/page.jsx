@@ -2,138 +2,14 @@ import Link from "next/link";
 import Image from "next/image";
 import Breadcrumbs from "@/components/public/Breadcrumbs";
 import ProductsList from "./ProductsList";
-
-// Enable ISR for better performance
-export const dynamic = "force-dynamic";
-export const revalidate = 0; // Real-time updates - no caching
-
-/* ===========================
-   ✅ Fetch category + products with graceful fallback
-   =========================== */
-async function fetchCategoryData(coursename) {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.prepmantras.com";
-
-    console.log("🔍 Fetching from:", `${baseUrl}/api/products`);
-
-    const [prodRes, catRes] = await Promise.all([
-      fetch(`${baseUrl}/api/products`, {
-        cache: "no-store",
-        headers: {
-          "Cache-Control": "no-cache, no-store, must-revalidate",
-        },
-      }).catch((err) => {
-        console.error("❌ Products fetch failed:", err.message);
-        return null;
-      }),
-      fetch(`${baseUrl}/api/product-categories`, {
-        cache: "no-store",
-        headers: {
-          "Cache-Control": "no-cache, no-store, must-revalidate",
-        },
-      }).catch((err) => {
-        console.error("❌ Categories fetch failed:", err.message);
-        return null;
-      }),
-    ]);
-
-    let products = [];
-    let categories = [];
-
-    // Handle products response
-    if (prodRes && prodRes.ok) {
-      const contentType = prodRes.headers.get("content-type");
-      if (contentType?.includes("application/json")) {
-        try {
-          const prodData = await prodRes.json();
-          products = Array.isArray(prodData.data)
-            ? prodData.data
-            : Array.isArray(prodData)
-              ? prodData
-              : [];
-          console.log("✅ Products loaded:", products.length);
-        } catch (parseError) {
-          console.error("❌ Products JSON parse error:", parseError.message);
-        }
-      } else {
-        const text = await prodRes.text();
-        console.error("❌ Products returned non-JSON:", text.substring(0, 200));
-      }
-    } else if (prodRes) {
-      const errorText = await prodRes.text();
-      console.error("❌ Products API failed - Status:", prodRes.status);
-      console.error("❌ Response:", errorText.substring(0, 500));
-    }
-
-    // Handle categories response
-    if (catRes && catRes.ok) {
-      const contentType = catRes.headers.get("content-type");
-      if (contentType?.includes("application/json")) {
-        try {
-          const catData = await catRes.json();
-          categories = Array.isArray(catData.data)
-            ? catData.data
-            : Array.isArray(catData)
-              ? catData
-              : [];
-          console.log("✅ Categories loaded:", categories.length);
-        } catch (parseError) {
-          console.error("❌ Categories JSON parse error:", parseError.message);
-        }
-      } else {
-        const text = await catRes.text();
-        console.error(
-          "❌ Categories returned non-JSON:",
-          text.substring(0, 200),
-        );
-      }
-    } else if (catRes) {
-      const errorText = await catRes.text();
-      console.error("❌ Categories API failed - Status:", catRes.status);
-      console.error("❌ Response:", errorText.substring(0, 500));
-    }
-
-    const matchedCategory = categories.find(
-      (c) =>
-        c.slug?.toLowerCase() === coursename.toLowerCase() ||
-        c.name?.toLowerCase() === coursename.toLowerCase(),
-    );
-
-    const categoryLabel = matchedCategory?.name?.trim();
-    const routeKey = coursename.toLowerCase();
-
-    const categoryProducts = products.filter((p) => {
-      const raw = (p.category || "").trim();
-      if (!raw) return false;
-      const lower = raw.toLowerCase();
-      const slugified = lower.replace(/\s+/g, "-");
-      if (categoryLabel) {
-        return lower === categoryLabel.toLowerCase();
-      }
-      return (
-        slugified === routeKey || lower === routeKey.replace(/-/g, " ")
-      );
-    });
-    console.log("✅ Matched category:", matchedCategory?.name);
-    console.log("✅ Filtered products:", categoryProducts.length);
-
-    return {
-      category: matchedCategory || null,
-      products: categoryProducts || [],
-    };
-  } catch (err) {
-    console.error("❌ Fatal fetch error:", err.message);
-    console.error("❌ Stack:", err.stack);
-    return { category: null, products: [] };
-  }
-}
+import { getCategoryData } from "@/lib/categoryData";
 
 /* ===========================
    ✅ Dynamic SEO Metadata
    =========================== */
 export async function generateMetadata({ params }) {
   const { coursename } = params;
-  const { category } = await fetchCategoryData(coursename);
+  const { category } = await getCategoryData(coursename);
 
   if (!category) {
     return {
@@ -223,7 +99,7 @@ function FAQSection({ faqs }) {
    =========================== */
 export default async function CategoryPage({ params, searchParams }) {
   const { coursename } = params;
-  const { category, products } = await fetchCategoryData(coursename);
+  const { category, products } = await getCategoryData(coursename);
   const searchTerm = searchParams?.q?.toLowerCase() || "";
 
   // ✅ Filter products based on search term

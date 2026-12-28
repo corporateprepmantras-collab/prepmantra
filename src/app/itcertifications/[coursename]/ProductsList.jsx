@@ -49,23 +49,95 @@ export default function ProductsList({ products, coursename }) {
     });
   }, [products]);
 
-  // Show skeleton or nothing during SSR to prevent hydration mismatch
-  if (!mounted) {
-    return (
-      <div className="overflow-x-auto shadow-md rounded-xl border border-gray-200 bg-white">
-        <div className="p-8 text-center">
-          <div className="animate-pulse space-y-3">
-            <div className="h-4 bg-gray-200 rounded w-3/4 mx-auto"></div>
-            <div className="h-4 bg-gray-200 rounded w-1/2 mx-auto"></div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  // Desktop Table View
+  const desktopTable = (
+    <div className="overflow-x-auto shadow-md rounded-xl border border-gray-200 bg-white">
+      <table className="min-w-full text-left text-gray-800 text-sm">
+        <thead className="bg-gradient-to-r from-gray-50 to-gray-100 text-gray-700 uppercase text-xs">
+          <tr>
+            <th className="px-4 py-3 font-semibold">{coursename} Exam Code</th>
+            <th className="px-4 py-3 font-semibold">Name</th>
+            <th className="px-4 py-3 font-semibold text-right">Price</th>
+            <th className="px-4 py-3 font-semibold text-center w-36">
+              Details
+            </th>
+            {/* ✅ Header logic */}
+            {!isSapPage && (
+              <th className="px-4 py-3 font-semibold text-center w-36">
+                Exam Support
+              </th>
+            )}
+          </tr>
+        </thead>
+        <tbody>
+          {sortedProducts.map((product) => (
+            <tr
+              key={product._id}
+              className="border-t border-gray-100 hover:bg-blue-50 transition-colors"
+            >
+              <td className="px-4 py-3 font-semibold text-blue-700 whitespace-nowrap">
+                <Link
+                  href={productHref(product)}
+                  prefetch={false}
+                  className="text-blue-700 hover:underline"
+                >
+                  {product.sapExamCode}
+                </Link>
+              </td>
+              <td className="px-4 py-3 align-top">
+                <span className="line-clamp-2">{product.title}</span>
+              </td>
+              <td className="px-4 py-3 text-right align-top space-y-1 whitespace-nowrap">
+                {product.showWpConnect ? (
+                  <span className="block font-bold text-blue-600 text-sm">
+                    <a
+                      href={`https://wa.me/9871952577?text=Hi%2C%20I'm%20interested%20in%20${encodeURIComponent(product.title || product.sapExamCode)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Contact for Best Price
+                    </a>
+                  </span>
+                ) : (
+                  <span className="block font-bold gap-1 text-green-600 text-base">
+                    {formatPrice(product.dumpsPriceInr, "₹")} /
+                    {formatPrice(product.dumpsPriceUsd, "$")}
+                  </span>
+                )}
+              </td>
+              <td className="px-4 py-3 text-center">
+                <Link
+                  href={productHref(product)}
+                  prefetch={false}
+                  className="inline-block bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-5 py-2 rounded-lg shadow-sm font-semibold transition-all text-xs hover:shadow-md"
+                >
+                  See Details
+                </Link>
+              </td>
+
+              {/* ✅ TD logic */}
+              {!isSapPage && (
+                <td className="px-4 py-3 text-center">
+                  <span className="block font-bold text-blue-600 text-sm">
+                    <a
+                      href={`https://wa.me/9871952577?text=Hi%2C%20I'm%20interested%20in%20${encodeURIComponent(product.sapExamCode)}%20Exam%20Support`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Exam Support
+                    </a>
+                  </span>
+                </td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 
   // Mobile Card View
-  if (isMobile) {
-    return (
+  const mobileCards = (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         {sortedProducts.map((product) => (
           <div
@@ -141,6 +213,7 @@ export default function ProductsList({ products, coursename }) {
               <div className="w-full">
                 <Link
                   href={productHref(product)}
+                  prefetch={false}
                   className="block w-full bg-gradient-to-r from-orange-500 via-orange-600 to-red-500 hover:from-orange-600 hover:via-red-600 hover:to-red-600 text-white text-sm font-bold text-center py-3 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95"
                 >
                   <span className="flex items-center justify-center gap-2">
@@ -165,91 +238,18 @@ export default function ProductsList({ products, coursename }) {
           </div>
         ))}
       </div>
+  );
+
+  // The server doesn't know the screen size, so it sends both layouts and CSS
+  // shows the right one. The list appears at once, with no jump when it loads.
+  if (!mounted) {
+    return (
+      <>
+        <div className="hidden md:block">{desktopTable}</div>
+        <div className="md:hidden">{mobileCards}</div>
+      </>
     );
   }
 
-  // Desktop Table View
-  return (
-    <div className="overflow-x-auto shadow-md rounded-xl border border-gray-200 bg-white">
-      <table className="min-w-full text-left text-gray-800 text-sm">
-        <thead className="bg-gradient-to-r from-gray-50 to-gray-100 text-gray-700 uppercase text-xs">
-          <tr>
-            <th className="px-4 py-3 font-semibold">{coursename} Exam Code</th>
-            <th className="px-4 py-3 font-semibold">Name</th>
-            <th className="px-4 py-3 font-semibold text-right">Price</th>
-            <th className="px-4 py-3 font-semibold text-center w-36">
-              Details
-            </th>
-            {/* ✅ Header logic */}
-            {!isSapPage && (
-              <th className="px-4 py-3 font-semibold text-center w-36">
-                Exam Support
-              </th>
-            )}
-          </tr>
-        </thead>
-        <tbody>
-          {sortedProducts.map((product) => (
-            <tr
-              key={product._id}
-              className="border-t border-gray-100 hover:bg-blue-50 transition-colors"
-            >
-              <td className="px-4 py-3 font-semibold text-blue-700 whitespace-nowrap">
-                <Link
-                  href={productHref(product)}
-                  className="text-blue-700 hover:underline"
-                >
-                  {product.sapExamCode}
-                </Link>
-              </td>
-              <td className="px-4 py-3 align-top">
-                <span className="line-clamp-2">{product.title}</span>
-              </td>
-              <td className="px-4 py-3 text-right align-top space-y-1 whitespace-nowrap">
-                {product.showWpConnect ? (
-                  <span className="block font-bold text-blue-600 text-sm">
-                    <a
-                      href={`https://wa.me/9871952577?text=Hi%2C%20I'm%20interested%20in%20${encodeURIComponent(product.title || product.sapExamCode)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Contact for Best Price
-                    </a>
-                  </span>
-                ) : (
-                  <span className="block font-bold gap-1 text-green-600 text-base">
-                    {formatPrice(product.dumpsPriceInr, "₹")} /
-                    {formatPrice(product.dumpsPriceUsd, "$")}
-                  </span>
-                )}
-              </td>
-              <td className="px-4 py-3 text-center">
-                <Link
-                  href={productHref(product)}
-                  className="inline-block bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-5 py-2 rounded-lg shadow-sm font-semibold transition-all text-xs hover:shadow-md"
-                >
-                  See Details
-                </Link>
-              </td>
-
-              {/* ✅ TD logic */}
-              {!isSapPage && (
-                <td className="px-4 py-3 text-center">
-                  <span className="block font-bold text-blue-600 text-sm">
-                    <a
-                      href={`https://wa.me/9871952577?text=Hi%2C%20I'm%20interested%20in%20${encodeURIComponent(product.sapExamCode)}%20Exam%20Support`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Exam Support
-                    </a>
-                  </span>
-                </td>
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  return isMobile ? mobileCards : desktopTable;
 }

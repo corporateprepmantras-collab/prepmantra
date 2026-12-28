@@ -5,7 +5,58 @@
 import { getToken } from "next-auth/jwt";
 import { NextResponse } from "next/server";
 
-export async function middleware(request) {
+// Redirects and maintenance mode are loaded together and remembered for a
+// minute, instead of two database lookups before every page.
+const CONFIG_TTL_MS = 60 * 1000;
+const CONFIG_RETRY_MS = 5 * 1000;
+const CONFIG_TIMEOUT_MS = 3000;
+let siteConfig = { maintenanceMode: false, redirects: new Map() };
+let configExpiresAt = 0;
+let configPromise = null;
+
+async function loadSiteConfig(origin) {
+  try {
+    const res = await fetch(`${origin}/api/site-config`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(CONFIG_TIMEOUT_MS),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    siteConfig = {
+      maintenanceMode: Boolean(data.maintenanceMode),
+      redirects: new Map(data.redirects),
+    };
+    configExpiresAt = Date.now() + CONFIG_TTL_MS;
+  } catch (err) {
+    // Keep the last known settings and try again shortly.
+    console.error("[MIDDLEWARE] Config load error:", err.message);
+    configExpiresAt = Date.now() + CONFIG_RETRY_MS;
+  }
+}
+
+async function getSiteConfig(request, event) {
+  if (Date.now() < configExpiresAt) return siteConfig;
+
+  configPromise ??= loadSiteConfig(request.nextUrl.origin).finally(() => {
+    configPromise = null;
+  });
+
+  // The first load waits; later refreshes happen in the background.
+  if (configExpiresAt === 0) await configPromise;
+  else event.waitUntil(configPromise);
+
+  return siteConfig;
+}
+
+// Same order as /api/redirects/check: exact match, then the other slash form.
+function findRedirect(redirects, pathname) {
+  const direct = redirects.get(pathname);
+  if (direct) return direct;
+  if (!pathname.endsWith("/")) return redirects.get(`${pathname}/`);
+  return pathname.length > 1 ? redirects.get(pathname.slice(0, -1)) : undefined;
+}
+
+export async function middleware(request, event) {
   const { pathname } = request.nextUrl;
 
   console.log("[MIDDLEWARE] Processing:", pathname);
@@ -18,6 +69,7 @@ export async function middleware(request) {
     "/static/",
     "/favicon.ico",
     "/api/redirects", // Skip redirect API itself
+    "/api/site-config", // Read by this middleware
     "/api/auth", // Skip NextAuth to avoid state/cookie issues
   ];
 
@@ -43,41 +95,18 @@ export async function middleware(request) {
   );
 
   if (shouldCheckRedirect) {
-    try {
-      console.log("[REDIRECT] Checking path:", pathname);
+    const { redirects } = await getSiteConfig(request, event);
+    const toUrl = findRedirect(redirects, pathname);
 
-      const baseUrl = request.nextUrl.origin;
-      const redirectCheckUrl = `${baseUrl}/api/redirects/check?path=${encodeURIComponent(
-        pathname,
-      )}`;
-
-      const redirectRes = await fetch(redirectCheckUrl, {
-        method: "GET",
-        headers: { "Content-Type": "application/json" },
-        cache: "no-store",
-      });
-
-      if (redirectRes.ok) {
-        const redirectData = await redirectRes.json();
-
-        // Check if redirect exists
-        if (redirectData.redirect && redirectData.toUrl) {
-          const toUrl = redirectData.toUrl;
-          console.log("[REDIRECT] ✅ Redirecting:", pathname, "→", toUrl);
-
-          // Handle external vs internal redirects
-          if (toUrl.startsWith("http://") || toUrl.startsWith("https://")) {
-            // External redirect
-            return NextResponse.redirect(toUrl, 301);
-          } else {
-            // Internal redirect
-            return NextResponse.redirect(new URL(toUrl, request.url), 301);
-          }
-        }
-      }
-    } catch (err) {
-      console.error("[REDIRECT] Check error:", err);
-      // Continue if redirect check fails - don't block the request
+    if (toUrl) {
+      // Keep the admin "hits" counter working without delaying the visitor.
+      event.waitUntil(
+        fetch(
+          `${request.nextUrl.origin}/api/redirects/check?path=${encodeURIComponent(pathname)}`,
+          { cache: "no-store" },
+        ).catch(() => {}),
+      );
+      return NextResponse.redirect(new URL(toUrl, request.url), 301);
     }
   }
 
@@ -90,22 +119,9 @@ export async function middleware(request) {
   );
 
   if (!isMaintenanceExcluded) {
-    try {
-      const maintenanceRes = await fetch(
-        new URL("/api/maintenance-page", request.url),
-        { cache: "no-store" },
-      );
-
-      if (maintenanceRes.ok) {
-        const data = await maintenanceRes.json();
-        if (data?.maintenanceMode) {
-          console.log("[MIDDLEWARE] Maintenance mode active, redirecting");
-          return NextResponse.rewrite(new URL("/maintenance", request.url));
-        }
-      }
-    } catch (err) {
-      console.error("[MIDDLEWARE] Maintenance check error:", err);
-      // Continue if maintenance check fails
+    const { maintenanceMode } = await getSiteConfig(request, event);
+    if (maintenanceMode) {
+      return NextResponse.rewrite(new URL("/maintenance", request.url));
     }
   }
 
