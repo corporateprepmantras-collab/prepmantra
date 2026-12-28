@@ -184,7 +184,10 @@ export default function HomePage({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
-  const hasDataIssues = dumps.length === 0 || faqs.length === 0;
+  // A note for developers, not for customers.
+  const hasDataIssues =
+    process.env.NODE_ENV === "development" &&
+    (dumps.length === 0 || faqs.length === 0);
 
   return (
     <>
@@ -259,7 +262,7 @@ export default function HomePage({
       {showScrollTop && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-40 text-white rounded-2xl p-3.5 shadow-xl transition-all duration-300 hover:scale-110 focus:outline-none"
+          className="fixed bottom-20 right-4 md:bottom-24 md:right-7 z-40 text-white rounded-2xl p-3.5 shadow-xl transition-all duration-300 hover:scale-110 focus:outline-none"
           style={{
             background: "linear-gradient(135deg, #0f7ea8, #0a5c7d)",
             animation: "fadeInUp 0.3s ease-out",
@@ -281,27 +284,27 @@ export default function HomePage({
           onClick={closeModal}
         >
           <div
-            className="relative bg-white rounded-3xl shadow-2xl max-w-lg w-full p-8 border border-slate-100"
+            className="relative bg-white rounded-3xl shadow-2xl max-w-lg w-full p-4 pt-16 sm:p-8 sm:pt-16 border border-slate-100"
             style={{ animation: "scaleIn 0.25s ease-out" }}
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={closeModal}
-              className="absolute top-4 right-4 text-slate-300 hover:text-slate-600 transition-colors bg-slate-50 rounded-full p-1.5"
+              className="absolute top-2.5 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
               aria-label="Close"
             >
-              <X size={18} />
+              <X size={22} />
             </button>
             {announcement?.imageUrl && (
               <img
                 src={announcement.imageUrl}
                 alt="Announcement"
-                className="w-full h-auto rounded-2xl mb-5"
+                className="w-full h-auto rounded-2xl"
                 loading="lazy"
               />
             )}
             {announcement?.message && (
-              <p className="text-slate-700 text-center text-lg leading-relaxed">
+              <p className="mt-5 text-slate-700 text-center text-lg leading-relaxed">
                 {announcement.message}
               </p>
             )}
@@ -329,7 +332,7 @@ export default function HomePage({
             ></div>
           </div>
 
-          <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-16 pt-20 pb-16 flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16">
+          <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-16 pt-20 pb-8 lg:pb-16 flex flex-col-reverse lg:flex-row items-center gap-8 lg:gap-16">
             {/* Left Content */}
             <div className="w-full lg:w-[52%]">
               {/* Eyebrow pill */}
@@ -387,10 +390,10 @@ export default function HomePage({
               </ul>
 
               {/* CTA Buttons */}
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2 sm:gap-3">
                 <Link href="/itcertifications">
                   <button
-                    className="px-7 py-3.5 rounded-2xl text-white text-sm font-bold shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 active:translate-y-0"
+                    className="px-5 sm:px-7 py-3.5 rounded-2xl text-white text-sm font-bold shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 active:translate-y-0"
                     style={{
                       background:
  
@@ -402,7 +405,7 @@ export default function HomePage({
                   </button>
                 </Link>
                 <Link href="#trending">
-                  <button className="px-7 py-3.5 rounded-2xl text-sm font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all">
+                  <button className="px-5 sm:px-7 py-3.5 rounded-2xl text-sm font-bold border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 transition-all">
                     View Trending
                   </button>
                 </Link>
@@ -429,7 +432,7 @@ export default function HomePage({
                   />
                 </div>
                 {/* Floating stat badges */}
-                <div className="absolute -bottom-4 -left-4 bg-white rounded-2xl px-4 py-2.5 shadow-lg border border-slate-100 flex items-center gap-2.5">
+                <div className="absolute -bottom-4 -left-4 bg-white rounded-2xl px-4 py-2.5 shadow-lg border border-slate-100 hidden sm:flex items-center gap-2.5">
                   <div
                     className="w-8 h-8 rounded-xl flex items-center justify-center text-lg"
                     style={{ background: "rgba(122,169,60,0.12)" }}
@@ -445,7 +448,7 @@ export default function HomePage({
                     </p>
                   </div>
                 </div>
-                <div className="absolute -top-4 -right-4 bg-white rounded-2xl px-4 py-2.5 shadow-lg border border-slate-100 flex items-center gap-2.5">
+                <div className="absolute -top-4 -right-4 bg-white rounded-2xl px-4 py-2.5 shadow-lg border border-slate-100 hidden sm:flex items-center gap-2.5">
                   <div
                     className="w-8 h-8 rounded-xl flex items-center justify-center text-lg"
                     style={{ background: "rgba(19,103,124,0.1)" }}
@@ -474,7 +477,7 @@ export default function HomePage({
                 flexDirection: "row",
                 alignItems: "flex-end",
                 justifyContent: "space-between",
-                marginBottom: "2.5rem",
+                marginBottom: "1.5rem",
                 gap: "1rem",
                 flexWrap: "wrap",
               }}
@@ -519,7 +522,7 @@ export default function HomePage({
                 <p
                   style={{
                     fontSize: "13px",
-                    color: "#94a3b8",
+                    color: "#64748b",
                     marginTop: "6px",
                     margin: "6px 0 0",
                   }}
@@ -621,7 +624,7 @@ export default function HomePage({
                           {item.categoryName || item.title || "Certification"}
                         </h3>
                         {item.text && (
-                          <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                          <p className="text-[13px] text-slate-600 mt-1 line-clamp-2 leading-relaxed">
                             {item.text}
                           </p>
                         )}
