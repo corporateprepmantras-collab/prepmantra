@@ -37,8 +37,11 @@
 @keyframes pm-spin{to{rotate:360deg}}
 @keyframes pm-in{from{opacity:0}}
 .pm>:not(.pm-band){position:relative;animation:pm-in .6s ease backwards}
-.pm-band~*{background:none}
+.pm .pm-band~*{background:none}
 .pm-band~* h1{color:#fff}
+
+/* One article */
+.pm[data-page=blog-3] .from-blue-600{--tw-gradient-from:var(--teal) var(--tw-gradient-from-position);--tw-gradient-to:var(--deep) var(--tw-gradient-to-position)}
 
 /* About */
 .pm[data-page=about]>section:nth-of-type(1){background:var(--teal);min-height:0;padding-top:88px;padding-bottom:24px;overflow:hidden;isolation:isolate}
