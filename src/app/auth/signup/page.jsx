@@ -4,6 +4,8 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
+import { FaFacebook } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
 
 export default function SignUp() {
   const [step, setStep] = useState(1);
@@ -99,7 +101,7 @@ export default function SignUp() {
 
   const handleOAuthSignUp = async (provider) => {
     try {
-      const result = await signIn(provider, { callbackUrl: "/dashboard" });
+      const result = await signIn(provider, { callbackUrl: "/auth/signin" });
       if (result?.error) {
         setError("OAuth sign-up failed");
       }
@@ -188,12 +190,22 @@ export default function SignUp() {
           </form>
         )}
 
-        <div className="mt-4">
+        <div className="mt-4 space-y-3">
           <button
+            type="button"
             onClick={() => handleOAuthSignUp("google")}
-            className="w-full bg-red-500 text-white py-2 rounded hover:bg-red-600 mb-2"
+            className="w-full bg-white border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50 font-medium transition shadow-sm hover:shadow flex items-center justify-center gap-2"
           >
-            Sign Up with Google
+            <FcGoogle className="w-5 h-5" aria-hidden="true" />
+            Continue with Google
+          </button>
+          <button
+            type="button"
+            onClick={() => handleOAuthSignUp("facebook")}
+            className="w-full bg-white border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50 font-medium transition shadow-sm hover:shadow flex items-center justify-center gap-2"
+          >
+            <FaFacebook className="w-5 h-5" color="#1877F2" aria-hidden="true" />
+            Continue with Facebook
           </button>
         </div>
 
