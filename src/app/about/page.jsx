@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState, useCallback } from "react";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import AboutContentSection from "./AboutContentSection";
 import { slugSegmentForUrl, categoryPathSegment } from "@/lib/productPaths";
 
@@ -99,8 +99,7 @@ export default function AboutUs() {
               certification exam preparation.
             </p>
             <p className="text-gray-600">
-              We specialize in SAP and IT certification exam dumps with high
-              first-attempt success.
+              We specialize in SAP and IT certification exam dumps.
             </p>
 
             <h2 className="text-2xl font-semibold text-gray-800">
@@ -110,7 +109,6 @@ export default function AboutUs() {
               <li>SAP Exam Dumps specialization</li>
               <li>Expert verified content</li>
               <li>Updated & industry focused</li>
-              <li>High pass success rate</li>
             </ul>
           </div>
         </div>
@@ -175,16 +173,6 @@ export default function AboutUs() {
                     <h3 className="font-bold text-gray-900 mb-1 line-clamp-2">
                       {product.sapExamCode || product.title}
                     </h3>
-
-                    <div className="flex items-center gap-1 mb-3">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className="w-4 h-4 fill-orange-400 text-orange-400"
-                        />
-                      ))}
-                      <span className="text-xs text-gray-500">(4.8)</span>
-                    </div>
 
                     <p className="text-lg font-bold text-orange-500 mt-auto">
                       ₹{product.dumpsPriceInr} / ${product.dumpsPriceUsd}
