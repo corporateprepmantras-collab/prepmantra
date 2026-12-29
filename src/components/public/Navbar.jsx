@@ -234,7 +234,7 @@ export default function Navbar() {
             : "bg-[#0e3f4b]"
         }`}
       >
-        <div className="flex justify-between items-center py-2 px-4 lg:px-28">
+        <div className="flex justify-between items-center py-2 px-4 lg:px-6 xl:px-12 2xl:px-28">
           {/* Logo */}
           <Link
             href="/"
@@ -245,12 +245,12 @@ export default function Navbar() {
               alt="PrepMantras"
               width={200}
               height={44}
-              className="h-auto w-[140px] lg:w-[200px]"
+              className="h-auto w-[140px] lg:w-[170px] xl:w-[200px]"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <ul className="hidden lg:flex gap-10 font-semibold items-center relative">
+          <ul className="hidden lg:flex gap-6 xl:gap-10 whitespace-nowrap font-semibold items-center relative">
             {navlinks.map((item, index) => {
               const hasDropdown =
                 item.dropdownKey && dropdownData[item.dropdownKey]?.length > 0;
@@ -402,7 +402,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/auth/signin"
-                className="hidden lg:inline-block bg-[#c4204f] text-white px-4 py-2 rounded-lg hover:bg-[#a3173f] transition-colors"
+                className="hidden lg:inline-block whitespace-nowrap bg-[#c4204f] text-white px-4 py-2 rounded-lg hover:bg-[#a3173f] transition-colors"
               >
                 Login / Register
               </Link>
