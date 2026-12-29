@@ -19,7 +19,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#092c35] text-white relative overflow-hidden footer-force-white footer-font">
+    <footer className="bg-[#0e3f4b] text-white relative overflow-hidden footer-force-white footer-font">
       {/* Subtle background pattern */}
       <div className="absolute inset-0 opacity-5">
         <div
