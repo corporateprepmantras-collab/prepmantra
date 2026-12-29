@@ -4,6 +4,7 @@ import { useSession, signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
+import { FaFacebook } from "react-icons/fa";
 
 export default function SignIn() {
   const [email, setEmail] = useState("");
@@ -29,6 +30,17 @@ export default function SignIn() {
       return () => clearTimeout(timer);
     }
   }, [session, router]);
+
+  // Google and Facebook send people back here with ?error=... when sign-in fails
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("error");
+    if (!code) return;
+    setError(
+      code === "NoEmail"
+        ? "Your Facebook account did not share an email address. Allow email access, or sign in another way."
+        : "Sign-in was not completed. Please try again.",
+    );
+  }, []);
 
   const handleEmailSignIn = async (e) => {
     e.preventDefault();
@@ -173,6 +185,14 @@ export default function SignIn() {
               />
             </svg>
             Continue with Google
+          </button>
+          <button
+            type="button"
+            onClick={() => handleOAuthSignIn("facebook")}
+            className="w-full bg-white border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50 font-medium transition shadow-sm hover:shadow flex items-center justify-center gap-2"
+          >
+            <FaFacebook className="w-5 h-5" color="#1877F2" aria-hidden="true" />
+            Continue with Facebook
           </button>
         </div>
 
