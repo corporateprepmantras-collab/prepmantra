@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Archivo } from "next/font/google";
+import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowUp,
   BadgePercent,
@@ -11,12 +13,14 @@ import {
   Eye,
   FileDown,
   RefreshCw,
+  Search,
   ShieldCheck,
   Tag,
   X,
 } from "lucide-react";
 import { exams, featured, vendors } from "@/lib/featuredExams";
 import { slugSegmentForUrl, categoryPathSegment } from "@/lib/productPaths";
+import heroPhoto from "@/assets/landingassets/img2.jpeg";
 import s from "./HomePage.module.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap" });
@@ -41,7 +45,6 @@ const REASONS = [
 ];
 
 const CELLS = 12;
-const ROWS = 4;
 const BOARD = featured.filter((e) => !e.noCode && e.code.length <= CELLS);
 const LETTERS = "ABCDEFGHJKLMNPRSTUVWXYZ0123456789";
 const randomLetter = () => LETTERS[Math.floor(Math.random() * LETTERS.length)];
@@ -121,22 +124,17 @@ function FlapRow({ exam }) {
   );
 }
 
+// One exam code at a time, like a departure board.
 function ExamBoard() {
-  const [shown, setShown] = useState([0, 1, 2, 3]);
+  const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
   const hold = useRef(false);
 
   useEffect(() => {
     if (!playing || reducedMotion()) return;
     const id = setInterval(() => {
-      if (hold.current || document.hidden) return;
-      setShown((rows) => {
-        const newest = rows.reduce((a, b) => ((b - a + BOARD.length) % BOARD.length < ROWS ? b : a));
-        const next = [...rows];
-        next[rows.indexOf((newest - ROWS + 1 + BOARD.length) % BOARD.length)] = (newest + 1) % BOARD.length;
-        return next;
-      });
-    }, 2600);
+      if (!hold.current && !document.hidden) setIndex((i) => (i + 1) % BOARD.length);
+    }, 3200);
     return () => clearInterval(id);
   }, [playing]);
 
@@ -148,12 +146,56 @@ function ExamBoard() {
       onFocus={() => (hold.current = true)}
       onBlur={() => (hold.current = false)}
     >
-      <div className={s.boardTop}>
-        <span>Find your exam code</span>
-        <button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Pause" : "Play"}</button>
-      </div>
-      {shown.map((index, row) => <FlapRow key={row} exam={BOARD[index]} />)}
+      <FlapRow exam={BOARD[index]} />
+      <button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Pause" : "Play"}</button>
     </div>
+  );
+}
+
+function HeroSearch() {
+  const router = useRouter();
+  const [query, setQuery] = useState("");
+  const words = query.trim().toLowerCase().split(" ").filter(Boolean);
+  const matches = words.length
+    ? exams
+        .filter((e) => {
+          const text = (e.vendor + " " + e.code + " " + e.name).toLowerCase();
+          return words.every((word) => text.includes(word));
+        })
+        .slice(0, 5)
+    : [];
+
+  return (
+    <form
+      role="search"
+      className={s.search}
+      onSubmit={(e) => {
+        e.preventDefault();
+        router.push(matches[0]?.href || "/itcertifications");
+      }}
+    >
+      <Search aria-hidden="true" />
+      <input
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        aria-label="Search exam code or name"
+        placeholder="Try AZ-104 or SAP"
+      />
+      <button type="submit">Find exam</button>
+      {words.length > 0 && (
+        <ul>
+          {matches.map((e) => (
+            <li key={e.vendor + e.code}>
+              <Link href={e.href} prefetch={false}><b>{e.code}</b><span>{e.name}</span></Link>
+            </li>
+          ))}
+          {!matches.length && (
+            <li><Link href="/itcertifications">No match here. Browse all exams</Link></li>
+          )}
+        </ul>
+      )}
+    </form>
   );
 }
 
@@ -373,12 +415,13 @@ export default function HomePage({
       <div className={cx(archivo.className, s.h)}>
         <section className={s.hero}>
           <div className={s.w}>
-            <div>
+            <div className={s.pitch}>
               <h1>Pass Your IT Certification On the First Try</h1>
               <p className={s.lead}>
                 Prepmantras offers industry-validated study materials, exam prep, and browser-based
                 practice tests to help you get certified faster — and smarter.
               </p>
+              <HeroSearch />
               <ul className={s.ticks}>
                 {BENEFITS.map((item, i) => (
                   <li key={item} style={{ "--i": i }}><Check />{item}</li>
@@ -389,12 +432,27 @@ export default function HomePage({
                 <Link href="#trending" className={cx(s.btn, s.alt)}>View Trending</Link>
               </div>
             </div>
-            <div>
-              <ExamBoard />
-              <div className={s.proof}>
-                <div><b>{vendors.length} technologies</b>AWS and Azure to SAP</div>
-                <div><b>Money-back</b>Guarantee</div>
+            <div className={s.stage}>
+              <div className={s.photo}>
+                {/* Cuts the photo to its circle plus the hair above it */}
+                <svg width="0" height="0" aria-hidden="true">
+                  <clipPath id="hero-cut" clipPathUnits="objectBoundingBox" transform="scale(.00135135)">
+                    <circle cx="368" cy="412" r="263" />
+                    <path d="M218 220V160L227 143 235 129 245 115 252 108 262 101 279 95H301L317 101 333 109 342 117 349 129 355 143 360 164V220Z" />
+                  </clipPath>
+                </svg>
+                <i className={s.orbit} />
+                <Image
+                  src={heroPhoto}
+                  alt="Two certified professionals in business suits"
+                  priority
+                  sizes="(max-width: 1020px) 90vw, 560px"
+                />
+                <span className={s.seal} aria-hidden="true"><Check /></span>
+                <span className={s.chipA}><ShieldCheck /><span><b>Money-back</b>Guarantee</span></span>
+                <span className={s.chipB}><RefreshCw /><span><b>Free updates</b>For 3 months</span></span>
               </div>
+              <ExamBoard />
             </div>
           </div>
         </section>
