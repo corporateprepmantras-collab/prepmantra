@@ -439,6 +439,7 @@ export default function HomePage({
                   <clipPath id="hero-cut" clipPathUnits="objectBoundingBox" transform="scale(.00135135)">
                     <circle cx="368" cy="412" r="263" />
                     <path d="M218 220V160L227 143 235 129 245 115 252 108 262 101 279 95H301L317 101 333 109 342 117 349 129 355 143 360 164V220Z" />
+                    <path d="M392 205L402 171 414 157 426 147.5 440 142.5 452 140.5 465 143 477 149 488 157 500 171 509 188 512 205Z" />
                   </clipPath>
                 </svg>
                 <i className={s.orbit} />
