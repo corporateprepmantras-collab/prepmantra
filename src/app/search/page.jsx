@@ -44,7 +44,11 @@ export default function SearchPage() {
         className="bg-white rounded-xl shadow-md overflow-hidden flex flex-col hover:shadow-lg transition"
       >
         <img
-          src={product.imageUrl || "/placeholder.png"}
+          src={product.imageUrl || "/product.jpeg"}
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = "/product.jpeg";
+          }}
           alt={product.title}
           loading="lazy"
           className="h-40 w-full object-cover"
