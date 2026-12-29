@@ -29,6 +29,9 @@
 .pm :is(a,button){transition-property:color,background-color,border-color,box-shadow,transform,translate;transition-duration:.25s}
 .pm button:active:not(:disabled){transform:scale(.98)}
 
+.pm .via-blue-700{--tw-gradient-stops:var(--tw-gradient-from),var(--teal),var(--tw-gradient-to)}
+.pm .bg-\[\#FA8B31\]{color:#fff}
+
 /* Title band */
 .pm-band{position:absolute;inset:0 0 auto;height:var(--band,300px);background:var(--teal);overflow:hidden}
 .pm-band::before{content:"";position:absolute;width:max(46vw,460px);aspect-ratio:1;border-radius:50%;left:72%;top:-55%;background:var(--crim);animation:pm-grow 1s var(--ease) backwards}
@@ -86,6 +89,9 @@
 .pm[data-page=itcertifications-3]>div{padding-top:74px}
 .pm[data-page=itcertifications-3] h1{color:var(--ink)}
 
+.pm[data-page=itcertifications-3] .lg\:flex-row.lg\:items-center{flex-wrap:wrap;row-gap:10px}
+@media(min-width:1024px){.pm[data-page=itcertifications-3] .lg\:flex-row.lg\:items-center>.lg\:w-64{width:190px}}
+
 /* Articles */
 .pm[data-page=blogs]{--band:300px}
 .pm[data-page=blogs] .text-center.mb-10 :is(h2,p){color:#fff}
@@ -106,6 +112,8 @@
 .pm[data-page^=auth]>div:not(.pm-band){padding:110px 16px 56px}
 .pm[data-page^=auth] .max-w-md{border-radius:18px;border-top:6px solid var(--org);box-shadow:0 30px 70px -20px rgba(9,44,53,.8)}
 .pm[data-page^=auth] input{border-radius:8px}
+.pm[data-page^=auth] .min-h-screen{background:none;min-height:0;padding-top:0;width:100%}
+.pm[data-page^=auth]>div:not(.pm-band){min-height:100vh}
 
 @media(max-width:640px){
 .pm[data-page=contact] .max-w-5xl{padding:18px}
