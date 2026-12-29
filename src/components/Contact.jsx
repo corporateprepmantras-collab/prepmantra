@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import {
-  FaFacebook,
+  FaFacebookF,
   FaInstagram,
   FaLinkedinIn,
   FaYoutube,
@@ -27,6 +27,13 @@ const ContactDataSecond = dynamic(
     loading: () => <div className="h-48 bg-gray-50 animate-pulse rounded" />,
   },
 );
+
+const SOCIAL_LINKS = [
+  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61586933142451", Icon: FaFacebookF, color: "#1877F2" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/prepmantras/", Icon: FaLinkedinIn, color: "#0A66C2" },
+  { name: "Instagram", href: "https://www.instagram.com/prepmantras/", Icon: FaInstagram, color: "linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5)" },
+  { name: "YouTube", href: "https://www.youtube.com/@Prepmantras", Icon: FaYoutube, color: "#FF0000" },
+];
 
 const Contact = () => {
   const [form, setForm] = useState({
@@ -107,22 +114,20 @@ const Contact = () => {
             <strong>Address:</strong> Whitefield, Bengaluru, Karnataka 560066
           </p>
 
-          <div className="flex gap-5 text-3xl text-[#555]">
-            <Link href="https://www.facebook.com/profile.php?id=61586933142451" target="_blank">
-              <FaFacebook />
-            </Link>
-            <Link
-              href="https://www.linkedin.com/company/prepmantras/"
-              target="_blank"
-            >
-              <FaLinkedinIn />
-            </Link>
-            <Link href="https://www.instagram.com/prepmantras/" target="_blank">
-              <FaInstagram />
-            </Link>
-            <Link href="https://www.youtube.com/@Prepmantras" target="_blank">
-              <FaYoutube />
-            </Link>
+          <div className="flex gap-3 text-2xl text-white">
+            {SOCIAL_LINKS.map(({ name, href, Icon, color }) => (
+              <Link
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
+                className="flex h-11 w-11 items-center justify-center rounded-lg"
+                style={{ background: color, color: "#fff" }}
+              >
+                <Icon />
+              </Link>
+            ))}
           </div>
         </div>
 

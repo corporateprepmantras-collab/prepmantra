@@ -510,7 +510,7 @@ export default function HomePage({
               <p className={s.lead}>Stay updated with the latest certification guides, study tips, and industry insights</p>
               <div className={s.posts}>
                 {posts.map((b) => (
-                  <Link key={b._id} href={"/blog/" + encodeURIComponent(b.slug || b.title)}>
+                  <Link key={b._id} href={"/blog/" + encodeURIComponent(b.category?.category || "all") + "/" + encodeURIComponent(b.slug || b.title)}>
                     {b.createdAt && (
                       <time dateTime={b.createdAt}>
                         {new Date(b.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Kolkata" })}

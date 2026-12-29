@@ -125,7 +125,11 @@ console.log("selectedSlug", selectedSlug);
                     <img
                       src={blog.imageUrl}
                       alt={blog.title}
-                      className="w-full h-60 object-cover rounded mb-4"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/product.jpeg";
+                      }}
+                      className="w-full h-60 object-contain rounded mb-4"
                     />
                   )}
                   <div>

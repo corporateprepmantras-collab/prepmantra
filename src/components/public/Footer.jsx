@@ -19,7 +19,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 text-white relative overflow-hidden footer-force-white footer-font">
+    <footer className="bg-[#0e3f4b] text-white relative overflow-hidden footer-force-white footer-font">
       {/* Subtle background pattern */}
       <div className="absolute inset-0 opacity-5">
         <div
@@ -53,8 +53,7 @@ export default function Footer() {
               At PrepMantras, our mission is simple — your exam success. We help
               students clear exams faster and smarter by providing 100%
               authentic, exam-focused questions designed to boost confidence and
-              accuracy. Thousands of students have already achieved success with
-              our courses.
+              accuracy.
             </p>
           </div>
 
@@ -81,9 +80,9 @@ export default function Footer() {
                 <span key={cat} className="inline-flex items-center">
                   <button
                     onClick={() =>
-                      handleNavigation(`/category/${cat.toLowerCase()}`)
+                      handleNavigation(`/itcertifications/${cat.toLowerCase()}`)
                     }
-                    className="transition-colors cursor-pointer"
+                    className="transition-all duration-200 cursor-pointer hover:underline hover:decoration-[#f8952a] hover:decoration-2 hover:underline-offset-4"
                   >
                     {cat}
                   </button>
@@ -104,7 +103,7 @@ export default function Footer() {
               <li>
                 <button
                   onClick={() => handleNavigation("/about")}
-                  className="transition-colors cursor-pointer text-left w-full"
+                  className="transition-all duration-200 cursor-pointer hover:underline hover:decoration-[#f8952a] hover:decoration-2 hover:underline-offset-4 text-left w-full"
                 >
                   About Us
                 </button>
@@ -112,7 +111,7 @@ export default function Footer() {
               <li>
                 <button
                   onClick={() => handleNavigation("/itcertifications")}
-                  className="transition-colors cursor-pointer text-left w-full"
+                  className="transition-all duration-200 cursor-pointer hover:underline hover:decoration-[#f8952a] hover:decoration-2 hover:underline-offset-4 text-left w-full"
                 >
                   IT Dumps
                 </button>
@@ -120,7 +119,7 @@ export default function Footer() {
               <li>
                 <button
                   onClick={() => handleNavigation("/guarantee")}
-                  className="transition-colors cursor-pointer text-left w-full"
+                  className="transition-all duration-200 cursor-pointer hover:underline hover:decoration-[#f8952a] hover:decoration-2 hover:underline-offset-4 text-left w-full"
                 >
                   Guarantee
                 </button>
@@ -128,7 +127,7 @@ export default function Footer() {
               <li>
                 <button
                   onClick={() => handleNavigation("/privacy-policy")}
-                  className="transition-colors cursor-pointer text-left w-full"
+                  className="transition-all duration-200 cursor-pointer hover:underline hover:decoration-[#f8952a] hover:decoration-2 hover:underline-offset-4 text-left w-full"
                 >
                   Privacy Policy
                 </button>
@@ -136,7 +135,7 @@ export default function Footer() {
               <li>
                 <button
                   onClick={() => handleNavigation("/terms")}
-                  className="transition-colors cursor-pointer text-left w-full"
+                  className="transition-all duration-200 cursor-pointer hover:underline hover:decoration-[#f8952a] hover:decoration-2 hover:underline-offset-4 text-left w-full"
                 >
                   Terms & Conditions
                 </button>
@@ -155,36 +154,36 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer nofollow"
                 aria-label="Follow us on Facebook"
-                className="bg-blue-600 hover:bg-blue-700 p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
+                className="bg-[#1877F2] p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
               >
-                <FaFacebookF className="text-white text-sm sm:text-base" />
+                <FaFacebookF className="text-white text-lg sm:text-xl" />
               </a>
               <a
                 href="https://www.linkedin.com/company/prepmantras/"
                 target="_blank"
                 rel="noopener noreferrer nofollow"
                 aria-label="Follow us on LinkedIn"
-                className="bg-blue-700 hover:bg-blue-800 p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
+                className="bg-[#0A66C2] p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
               >
-                <FaLinkedinIn className="text-white text-sm sm:text-base" />
+                <FaLinkedinIn className="text-white text-lg sm:text-xl" />
               </a>
               <a
                 href="https://www.youtube.com/@Prepmantras"
                 target="_blank"
                 rel="noopener noreferrer nofollow"
                 aria-label="Subscribe to our YouTube channel"
-                className="bg-red-600 hover:bg-red-700 p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
+                className="bg-[#FF0000] p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
               >
-                <FaYoutube className="text-white text-sm sm:text-base" />
+                <FaYoutube className="text-white text-lg sm:text-xl" />
               </a>
               <a
                 href="https://www.instagram.com/prepmantras/"
                 target="_blank"
                 rel="noopener noreferrer nofollow"
                 aria-label="Follow us on Instagram"
-                className="bg-gradient-to-br from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
+                className="bg-[linear-gradient(45deg,#feda75,#fa7e1e_25%,#d62976_50%,#962fbf_75%,#4f5bd5)] p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
               >
-                <FaInstagram className="text-white text-sm sm:text-base" />
+                <FaInstagram className="text-white text-lg sm:text-xl" />
               </a>
             </div>
             <div className="mt-4 sm:mt-5">
@@ -201,7 +200,7 @@ export default function Footer() {
         </div>
 
         {/* Disclaimer Section */}
-        <div className="bg-slate-900/50 border border-slate-800 rounded-lg p-4 sm:p-5 lg:p-6 mb-6 sm:mb-8 lg:mb-10">
+        <div className="bg-[#0e3f4b]/60 border border-[#1c5563] rounded-lg p-4 sm:p-5 lg:p-6 mb-6 sm:mb-8 lg:mb-10">
           <h3 className="text-xs sm:text-sm font-bold text-white mb-3 sm:mb-4 tracking-wide">
             Legal Disclaimer
           </h3>
@@ -224,7 +223,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-slate-800 pt-4 sm:pt-5 lg:pt-6">
+        <div className="border-t border-[#1c5563] pt-4 sm:pt-5 lg:pt-6">
           <div className="flex flex-col gap-3 sm:gap-4 text-[11px] sm:text-xs lg:text-sm text-white">
             <p className="leading-relaxed text-center sm:text-left">
               PrepMantras.com is an independent exam-preparation platform and is

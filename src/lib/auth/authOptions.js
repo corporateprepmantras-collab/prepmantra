@@ -137,6 +137,10 @@ export const authOptions = {
           account?.provider === "google" ||
           account?.provider === "facebook"
         ) {
+          // Facebook can leave the email out. Without one there is no safe way
+          // to tell whose account this is, so stop here.
+          if (!email) return "/auth/signin?error=NoEmail";
+
           let authUser = await adapter.getUserByEmail(email);
           let userInfo = await UserInfo.findOne({ email });
 
@@ -322,7 +326,7 @@ export const authOptions = {
   },
   pages: {
     signIn: "/auth/signin",
-    error: "/auth/error",
+    error: "/auth/signin",
     signOut: "/auth/signout",
   },
   secret: process.env.NEXTAUTH_SECRET,
