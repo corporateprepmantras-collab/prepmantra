@@ -230,24 +230,27 @@ export default function Navbar() {
       <nav
         className={`fixed w-full z-50 top-0 left-0 right-0 transition-all duration-300 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-lg shadow-lg"
-            : "bg-white shadow-md"
+            ? "bg-[#0e3f4b] shadow-xl"
+            : "bg-[#0e3f4b]"
         }`}
       >
-        <div className="flex justify-between items-center py-2 px-4 lg:px-28">
+        <div className="flex justify-between items-center py-2 px-4 lg:px-6 xl:px-12 2xl:px-28">
           {/* Logo */}
-          <Link href="/" className="flex-shrink-0">
+          <Link
+            href="/"
+            className="relative z-10 -mb-4 -mt-2 flex-shrink-0 self-start rounded-b-2xl bg-white px-4 pb-3 pt-4 shadow-lg transition-all duration-300 hover:pt-6"
+          >
             <Image
               src={dumpslogo}
-              alt="dumpsxpert logo"
-              width={150}
-              height={150}
-              className="hover:scale-105 transition-transform duration-300"
+              alt="PrepMantras"
+              width={200}
+              height={44}
+              className="h-auto w-[140px] lg:w-[170px] xl:w-[200px]"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <ul className="hidden lg:flex gap-10 font-semibold items-center relative">
+          <ul className="hidden lg:flex gap-6 xl:gap-10 whitespace-nowrap font-semibold items-center relative">
             {navlinks.map((item, index) => {
               const hasDropdown =
                 item.dropdownKey && dropdownData[item.dropdownKey]?.length > 0;
@@ -262,7 +265,7 @@ export default function Navbar() {
                 >
                   <Link
                     href={item.path}
-                    className="text-gray-700 hover:text-[#113d48] transition-colors duration-200 flex items-center gap-1"
+                    className="relative flex items-center gap-1 py-2 text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:origin-right after:scale-x-0 after:bg-[#f8952a] after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
                   >
                     {item.label}
                     {hasDropdown && (
@@ -310,25 +313,26 @@ export default function Navbar() {
           {/* Desktop Right Section */}
           <div className="flex items-center gap-4">
             {/* Search - Desktop Only */}
-            <div className="hidden lg:block">
+            <div className="hidden lg:block [&>div>button]:text-white [&>div>button:hover]:text-[#113d48]">
               <NavbarSearch hideOnLarge={false} />
             </div>
 
             {/* Search Button - Mobile/Tablet */}
             <button
               onClick={() => setSearchModalOpen(true)}
-              className="lg:hidden p-2 rounded-lg hover:bg-gray-50 transition-all duration-200 group"
+              className="lg:hidden p-2 rounded-lg hover:bg-white/10 transition-all duration-200 group"
               aria-label="Search products"
             >
-              <Search className="w-5 h-5 text-gray-600 group-hover:text-[#113d48] transition-colors" />
+              <Search className="w-5 h-5 text-white group-hover:text-[#f8952a] transition-colors" />
             </button>
 
             {/* Cart with Counter */}
             <Link
               href="/cart"
-              className="relative p-2 rounded-lg hover:bg-gray-50 transition-all duration-200 group"
+              aria-label="Cart"
+              className="relative p-2 rounded-lg hover:bg-white/10 transition-all duration-200 group"
             >
-              <ShoppingCart className="w-5 h-5 text-gray-600 group-hover:text-[#113d48] transition-colors" />
+              <ShoppingCart className="w-5 h-5 text-white group-hover:text-[#f8952a] transition-colors" />
               {cartItemCount > 0 && (
                 <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center shadow-md animate-pulse">
                   {cartItemCount}
@@ -398,7 +402,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/auth/signin"
-                className="hidden lg:inline-block bg-[#113d48] text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors"
+                className="hidden lg:inline-block whitespace-nowrap bg-[#c4204f] text-white px-4 py-2 rounded-lg hover:bg-[#a3173f] transition-colors"
               >
                 Login / Register
               </Link>
@@ -408,7 +412,7 @@ export default function Navbar() {
             <div className="lg:hidden">
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors active:scale-95"
+                className="p-2 text-white hover:bg-white/10 rounded-lg transition-colors active:scale-95"
                 aria-label="Toggle menu"
               >
                 {isOpen ? <X size={30} /> : <Menu size={30} />}
