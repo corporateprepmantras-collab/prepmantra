@@ -37,6 +37,10 @@ export default function ContentBoxFirst({ content = "" }) {
               font-size: 1rem;
               margin-bottom: 1rem;
             }
+            div :global(ul) {
+              list-style: disc;
+              padding-left: 1.25rem;
+            }
             div :global(li) {
               font-size: 1rem;
               margin-bottom: 0.5rem;

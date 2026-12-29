@@ -2,13 +2,21 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Calendar, ChevronLeft, ChevronRight } from "lucide-react";
-import { useState, useMemo, useCallback, memo } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef, memo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
 // Memoized Blog Card Component
 const BlogCard = memo(({ blog, index }) => {
   const blogUrl = `/blog/${encodeURIComponent(blog.slug || blog.title)}`;
+  const imageRef = useRef(null);
+  const [imageFailed, setImageFailed] = useState(false);
+
+  // The picture may already have failed before React was ready to listen.
+  useEffect(() => {
+    const img = imageRef.current;
+    if (img?.complete && img.naturalWidth === 0) setImageFailed(true);
+  }, []);
 
   const formattedDate = useMemo(() => {
     if (!blog.createdAt) return null;
@@ -28,9 +36,11 @@ const BlogCard = memo(({ blog, index }) => {
         transition={{ delay: index * 0.1 }}
         className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl border border-gray-100 hover:border-[#FF6900]/30 cursor-pointer h-full"
       >
-        {blog.imageUrl && (
+        {blog.imageUrl && !imageFailed && (
           <div className="relative h-48 overflow-hidden bg-gradient-to-br from-orange-50 to-gray-50">
             <Image
+              ref={imageRef}
+              onError={() => setImageFailed(true)}
               src={blog.imageUrl}
               alt={blog.title}
               width={400}
@@ -42,7 +52,7 @@ const BlogCard = memo(({ blog, index }) => {
           </div>
         )}
 
-        <div className="p-6">
+        <div className="p-5 sm:p-6">
           {formattedDate && (
             <div className="flex items-center text-sm text-gray-500 mb-3">
               <Calendar className="w-4 h-4 mr-2 text-[#FF6900]" />
@@ -116,7 +126,7 @@ export default function BlogSection({ blogs = [], categories = [] }) {
   );
 
   return (
-    <section className="relative py-20 px-4 sm:px-6 lg:px-12 bg-gradient-to-br from-gray-50 to-white overflow-hidden">
+    <section className="relative py-10 sm:py-20 px-4 sm:px-6 lg:px-12 bg-gradient-to-br from-gray-50 to-white overflow-hidden">
       {/* Background Decoration */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#FF6900] rounded-full blur-3xl"></div>
@@ -129,15 +139,15 @@ export default function BlogSection({ blogs = [], categories = [] }) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center mb-6 sm:mb-12"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
             Latest Exam Tips &{" "}
             <span className="bg-gradient-to-r from-[#FF6900] to-[#FF8C42] bg-clip-text text-transparent">
               Insights
             </span>
           </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+          <p className="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto">
             Stay updated with the latest certification guides, study tips, and
             industry insights
           </p>
@@ -150,7 +160,7 @@ export default function BlogSection({ blogs = [], categories = [] }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="flex flex-wrap justify-center gap-3 mb-12"
+            className="flex flex-wrap justify-center gap-3 mb-6 sm:mb-12"
           >
             {categories.map((cat, index) => (
               <CategoryButton
@@ -207,7 +217,7 @@ export default function BlogSection({ blogs = [], categories = [] }) {
         </div>
 
         {/* CTA */}
-        <div className="text-center mt-12">
+        <div className="text-center mt-8 sm:mt-12">
           <Link href="/blogs">
             <motion.button
               whileHover={{ scale: 1.05 }}

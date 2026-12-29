@@ -249,7 +249,7 @@ const WhyChooseSection = () => {
 
         .wcs2-desc {
           font-size: 12.5px;
-          color: #94a3b8;
+          color: #64748b;
           line-height: 1.65;
           margin: 0;
           flex: 1;
@@ -276,7 +276,7 @@ const WhyChooseSection = () => {
         .wcs2-stat-label {
           font-size: 10px;
           font-weight: 500;
-          color: #94a3b8;
+          color: #64748b;
           letter-spacing: 0.04em;
           text-transform: uppercase;
         }
@@ -291,15 +291,26 @@ const WhyChooseSection = () => {
           .wcs2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 640px) {
-          .wcs2-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-          .wcs2-img-wrap { height: 140px; }
+          /* Phones: a compact row per reason instead of a full-width picture */
+          .wcs2-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+          .wcs2-card { flex-direction: row; align-items: center; border-radius: 16px; }
+          .wcs2-img-wrap { width: 84px; height: 84px; margin-left: 8px; }
+          .wcs2-img-wrap img { padding: 8px !important; }
+          .wcs2-img-overlay, .wcs2-num-stamp, .wcs2-img-badge, .wcs2-corner-dot { display: none; }
+          .wcs2-body { padding: 14px 14px 14px 10px; }
+          .wcs2-titles { margin-bottom: 4px; }
+          .wcs2-title { font-size: 16px; }
+          .wcs2-subtitle { font-size: 13px; }
+          .wcs2-desc { font-size: 14px; line-height: 1.5; }
+          .wcs2-header { margin-bottom: 20px; }
+          .wcs2-stat-label { font-size: 11px; }
         }
 
         .wcs2-stats-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 12px;
-          margin-bottom: 40px;
+          margin-bottom: 24px;
         }
         @media (max-width: 640px) {
           .wcs2-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -334,7 +345,7 @@ const WhyChooseSection = () => {
         .wcs2-card:hover .wcs2-corner-dot { opacity: 1; transform: scale(1); }
       `}</style>
 
-      <section className="wcs2-root w-full bg-[#f8f9fb] py-16 px-4 sm:px-8 lg:px-16">
+      <section className="wcs2-root w-full bg-[#f8f9fb] py-10 sm:py-16 px-4 sm:px-8 lg:px-16">
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           {/* ── Section Header ── */}
           <div className="wcs2-header">
@@ -345,7 +356,7 @@ const WhyChooseSection = () => {
                   fontWeight: 700,
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
-                  color: "#94a3b8",
+                  color: "#64748b",
                   margin: "0 0 8px",
                   display: "flex",
                   alignItems: "center",
@@ -374,7 +385,7 @@ const WhyChooseSection = () => {
               >
                 Why Choose <em>Prepmantras?</em>
               </h2>
-              <p style={{ fontSize: 13, color: "#94a3b8", margin: 0 }}>
+              <p style={{ fontSize: 13, color: "#64748b", margin: 0 }}>
                 Everything you need to pass your certification — the first time.
               </p>
             </div>
@@ -384,7 +395,7 @@ const WhyChooseSection = () => {
                 alignItems: "center",
                 gap: 6,
                 fontSize: 12,
-                color: "#94a3b8",
+                color: "#64748b",
                 flexShrink: 0,
               }}
             >

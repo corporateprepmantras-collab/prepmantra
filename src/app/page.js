@@ -76,8 +76,10 @@ async function fetchWithTimeout(
           Accept: "application/json",
         },
         signal: controller.signal,
-        // allow Next.js to cache server fetches when ISR is enabled
-        cache: cacheMode,
+        // "force-cache" alone never expires, so admin changes never showed here.
+        ...(cacheMode === "force-cache"
+          ? { next: { revalidate: 300 } }
+          : { cache: cacheMode }),
       });
 
       clearTimeout(timeoutId);
