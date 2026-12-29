@@ -154,36 +154,36 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer nofollow"
                 aria-label="Follow us on Facebook"
-                className="bg-[#0e3f4b] hover:bg-[#c4204f] p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
+                className="bg-[#1877F2] p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
               >
-                <FaFacebookF className="text-white text-sm sm:text-base" />
+                <FaFacebookF className="text-white text-lg sm:text-xl" />
               </a>
               <a
                 href="https://www.linkedin.com/company/prepmantras/"
                 target="_blank"
                 rel="noopener noreferrer nofollow"
                 aria-label="Follow us on LinkedIn"
-                className="bg-[#0e3f4b] hover:bg-[#c4204f] p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
+                className="bg-[#0A66C2] p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
               >
-                <FaLinkedinIn className="text-white text-sm sm:text-base" />
+                <FaLinkedinIn className="text-white text-lg sm:text-xl" />
               </a>
               <a
                 href="https://www.youtube.com/@Prepmantras"
                 target="_blank"
                 rel="noopener noreferrer nofollow"
                 aria-label="Subscribe to our YouTube channel"
-                className="bg-[#0e3f4b] hover:bg-[#c4204f] p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
+                className="bg-[#FF0000] p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
               >
-                <FaYoutube className="text-white text-sm sm:text-base" />
+                <FaYoutube className="text-white text-lg sm:text-xl" />
               </a>
               <a
                 href="https://www.instagram.com/prepmantras/"
                 target="_blank"
                 rel="noopener noreferrer nofollow"
                 aria-label="Follow us on Instagram"
-                className="bg-[#0e3f4b] hover:bg-[#c4204f] p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
+                className="bg-[linear-gradient(45deg,#feda75,#fa7e1e_25%,#d62976_50%,#962fbf_75%,#4f5bd5)] p-2 sm:p-2.5 rounded-lg transition-all duration-300 hover:scale-110"
               >
-                <FaInstagram className="text-white text-sm sm:text-base" />
+                <FaInstagram className="text-white text-lg sm:text-xl" />
               </a>
             </div>
             <div className="mt-4 sm:mt-5">
