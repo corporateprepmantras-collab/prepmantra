@@ -89,7 +89,7 @@
 .pm[data-page=itcertifications-3]>div{padding-top:74px}
 .pm[data-page=itcertifications-3] h1{color:var(--ink)}
 
-.pm[data-page=itcertifications-3] .lg\:flex-row.lg\:items-center{flex-wrap:wrap;row-gap:10px}
+.pm[data-page=itcertifications-3] .lg\:flex-row.lg\:items-center{flex-wrap:wrap;gap:10px 24px}
 @media(min-width:1024px){.pm[data-page=itcertifications-3] .lg\:flex-row.lg\:items-center>.lg\:w-64{width:190px}}
 
 /* Articles */
